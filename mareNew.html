@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#041824">
+<meta name="description" content="Previsões de marés da Praia de Búzios, Nísia Floresta/RN — dezembro de 2026 a dezembro de 2027. Tábua completa, solunar para pesca, fases da lua e condições do mar.">
+<title>Marés Búzios - Oficial</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌊</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   MARÉS BÚZIOS — sistema visual "bioluminescência abissal"
+   ============================================================ */
+:root{
+  --abyss:#030f1a;
+  --deep:#041824;
+  --surface:#06222f;
+  --surface2:#082b3c;
+  --tide:#0b3a52;
+  --line:rgba(25,211,197,.16);
+  --line-strong:rgba(25,211,197,.34);
+  --aqua:#19d3c5;
+  --cyan:#35e0ff;
+  --blue:#3f8cff;
+  --neon:#39ff14;
+  --amber:#ffb020;
+  --coral:#ff5470;
+  --violet:#8b7bff;
+  --moon:#dfe6ff;
+  --foam:#eaf6f6;
+  --mist:#9db4c0;
+  --dim:#5f7a89;
+  --scrim:rgba(2,8,14,.66);
+  --glass:rgba(8,34,47,.62);
+  --r-lg:20px; --r-md:14px; --r-sm:10px;
+  --disp:"Space Grotesk","Segoe UI",system-ui,sans-serif;
+  --body:"Inter","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono","Cascadia Code",Consolas,monospace;
+  --nav-h:64px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+*{scrollbar-width:thin;scrollbar-color:#17b3a8 #04141f}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#04141f}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#19d3c5,#0e7f8c);border-radius:8px;border:2px solid #04141f}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#35e0ff,#19d3c5)}
+::-webkit-scrollbar-corner{background:#04141f}
+::selection{background:var(--aqua);color:var(--abyss)}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--body);color:var(--foam);background:var(--abyss);
+  min-height:100vh;overflow-x:hidden;line-height:1.5;
+  background:
+    radial-gradient(1100px 700px at 85% -10%, rgba(139,123,255,.14), transparent 60%),
+    radial-gradient(900px 600px at -10% 25%, rgba(25,211,197,.13), transparent 60%),
+    radial-gradient(1000px 800px at 50% 110%, rgba(11,58,82,.55), transparent 65%),
+    linear-gradient(180deg,#030f1a 0%,#041824 38%,#051d2c 70%,#03121d 100%);
+  background-attachment:fixed;
+}
+/* ---- camadas de atmosfera ---- */
+.aurora{position:fixed;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0;opacity:.5;will-change:transform}
+.aurora.a{width:520px;height:520px;left:-160px;top:6%;background:radial-gradient(circle,rgba(25,211,197,.35),transparent 70%);animation:drift 26s ease-in-out infinite alternate}
+.aurora.b{width:620px;height:620px;right:-200px;top:32%;background:radial-gradient(circle,rgba(63,140,255,.28),transparent 70%);animation:drift 32s ease-in-out infinite alternate-reverse}
+.aurora.c{width:460px;height:460px;left:30%;bottom:-180px;background:radial-gradient(circle,rgba(57,255,20,.14),transparent 70%);animation:drift 38s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(60px,-50px,0) scale(1.12)}}
+.grain{position:fixed;inset:0;z-index:2000;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+.stars{position:fixed;inset:0 0 55% 0;z-index:0;pointer-events:none;opacity:.6;
+  background-image:radial-gradient(1.2px 1.2px at 12% 22%,rgba(234,246,246,.8),transparent 55%),radial-gradient(1px 1px at 32% 8%,rgba(234,246,246,.6),transparent 55%),radial-gradient(1.4px 1.4px at 58% 16%,rgba(223,230,255,.7),transparent 55%),radial-gradient(1px 1px at 74% 30%,rgba(234,246,246,.5),transparent 55%),radial-gradient(1.3px 1.3px at 88% 10%,rgba(223,230,255,.8),transparent 55%),radial-gradient(1px 1px at 45% 34%,rgba(234,246,246,.45),transparent 55%);
+  animation:twinkle 7s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.35}to{opacity:.7}}
+/* ---- tipografia / utilitários ---- */
+h1,h2,h3,.disp{font-family:var(--disp)}
+.mono{font-family:var(--mono)}
+a{color:var(--cyan)}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--neon);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;z-index:3000;background:var(--neon);color:#03140a;padding:8px 14px;border-radius:8px;font-weight:700}
+.skip:focus{left:8px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px;position:relative;z-index:2}
+section{scroll-margin-top:calc(var(--nav-h) + 26px);position:relative;z-index:2}
+.kicker{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--acc,var(--aqua))}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.sec-head h2{font-size:clamp(24px,3.4vw,34px);font-weight:700;letter-spacing:-.01em}
+.sec-head .sub{color:var(--mist);font-size:13.5px;max-width:560px}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:var(--r-lg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 18px 50px rgba(1,6,12,.45)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--line);background:rgba(6,34,47,.7);color:var(--mist);white-space:nowrap}
+.chip b{color:var(--foam)}
+.chip.neon{border-color:rgba(57,255,20,.4);color:var(--neon);background:rgba(57,255,20,.07)}
+.chip.amber{border-color:rgba(255,176,32,.4);color:var(--amber);background:rgba(255,176,32,.07)}
+.chip.violet{border-color:rgba(139,123,255,.45);color:#b9aeff;background:rgba(139,123,255,.08)}
+.chip.cyan{border-color:rgba(53,224,255,.4);color:var(--cyan);background:rgba(53,224,255,.07)}
+/* ---- reveals ---- */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+/* ============================================================
+   NAV
+   ============================================================ */
+header.nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:auto;min-height:var(--nav-h);
+  background:rgba(4,20,31,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line)}
+.nav-in{max-width:1180px;margin:0 auto;padding:10px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--foam)}
+.brand .mark{font-size:26px;filter:drop-shadow(0 0 10px rgba(53,224,255,.6));animation:bob 4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.brand .t{font-family:var(--disp);font-weight:700;font-size:19px;line-height:1.05}
+.brand .t b{background:linear-gradient(90deg,var(--aqua),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand .of{font-size:9px;letter-spacing:.3em;color:var(--neon);font-weight:700}
+nav.links{display:flex;gap:6px;margin-left:auto;overflow-x:auto;max-width:100%;padding:2px}
+.nav-link{font-size:13px;font-weight:600;color:var(--mist);text-decoration:none;padding:7px 13px;border-radius:999px;border:1px solid transparent;white-space:nowrap;transition:.25s}
+.nav-link:hover{color:var(--foam);border-color:var(--line-strong);background:rgba(25,211,197,.08)}
+.nav-link.active{color:#03222a;background:linear-gradient(90deg,var(--aqua),var(--cyan));box-shadow:0 0 18px rgba(25,211,197,.35)}
+.nav-right{display:flex;align-items:center;gap:10px}
+#clock{font-family:var(--mono);font-size:12px;color:var(--cyan);letter-spacing:.02em}
+.sound-btn{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;border:1px solid var(--line-strong);background:rgba(25,211,197,.08);color:var(--foam);font-size:12.5px;font-weight:600;transition:.25s}
+.sound-btn:hover{background:rgba(25,211,197,.18);box-shadow:0 0 14px rgba(25,211,197,.3)}
+.sound-btn[aria-pressed="false"]{color:var(--dim);border-color:rgba(95,122,137,.35);background:rgba(95,122,137,.08)}
+.sound-btn:disabled{opacity:.5;cursor:not-allowed}
+/* ============================================================
+   HERO / AGORA
+   ============================================================ */
+main{padding-top:calc(var(--nav-h) + 34px);position:relative;z-index:2}
+#agora{--acc:var(--aqua);padding-bottom:120px;position:relative}
+.loc-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.loc{font-size:14px;font-weight:600;color:var(--foam);display:inline-flex;gap:8px;align-items:center;padding:8px 15px;border-radius:999px;border:1px solid var(--line-strong);background:rgba(6,34,47,.75)}
+.boot{font-size:12px;color:var(--mist);display:inline-flex;align-items:center;gap:7px}
+.boot.ok{color:var(--neon)}
+.hero-grid{display:grid;grid-template-columns:1fr 1.35fr;gap:22px;align-items:stretch}
+.gauge{padding:26px 26px 22px;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden}
+.gauge::before{content:"";position:absolute;inset:-40% -30% auto auto;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(25,211,197,.16),transparent 70%);pointer-events:none}
+.trend{display:inline-flex;align-items:center;gap:9px;align-self:flex-start;padding:8px 16px;border-radius:999px;font-family:var(--disp);font-weight:700;font-size:14px;letter-spacing:.08em;transition:.4s}
+.trend.up{color:#052a26;background:linear-gradient(90deg,var(--aqua),var(--cyan));box-shadow:0 0 24px rgba(25,211,197,.45)}
+.trend.down{color:#2a0812;background:linear-gradient(90deg,var(--coral),#ff8a5c);box-shadow:0 0 24px rgba(255,84,112,.4)}
+.trend .ar{display:inline-block;animation:bob 1.6s ease-in-out infinite}
+.trend.down .ar{animation:bobdown 1.6s ease-in-out infinite}
+@keyframes bobdown{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+.height-line{display:flex;align-items:baseline;gap:10px}
+#heightVal{font-family:var(--disp);font-weight:700;font-size:clamp(58px,8.5vw,92px);line-height:1;letter-spacing:-.03em;
+  background:linear-gradient(100deg,var(--foam) 10%,var(--cyan) 55%,var(--aqua) 90%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 22px rgba(53,224,255,.25));transition:filter .4s}
+#heightVal.flip{filter:drop-shadow(0 0 34px rgba(57,255,20,.5))}
+.height-unit{font-family:var(--disp);font-size:26px;color:var(--mist);font-weight:600}
+.height-cap{font-size:12px;color:var(--dim);margin-top:-8px}
+.meta-chips{display:flex;gap:8px;flex-wrap:wrap}
+.next-block{border-top:1px dashed var(--line-strong);padding-top:15px;display:flex;flex-direction:column;gap:9px}
+.next-cap{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);font-weight:700}
+.cd-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+#countdown{font-family:var(--mono);font-size:clamp(24px,3vw,31px);font-weight:700;color:var(--amber);text-shadow:0 0 18px rgba(255,176,32,.35)}
+#nextEventLabel{font-size:14px;font-weight:600;color:var(--foam)}
+.progress{height:7px;border-radius:99px;background:rgba(11,58,82,.8);overflow:hidden;border:1px solid rgba(25,211,197,.12)}
+#nextEventBar{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--aqua),var(--cyan),var(--neon));box-shadow:0 0 12px rgba(57,255,20,.5);transition:width 1s linear}
+#afterEventLabel{font-size:12.5px;color:var(--mist)}
+/* chart */
+.chart-card{padding:20px 20px 14px;display:flex;flex-direction:column;gap:8px}
+.chart-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.chart-title{font-family:var(--disp);font-weight:600;font-size:15px}
+.chart-title small{color:var(--dim);font-weight:500;font-family:var(--body);font-size:12px;margin-left:8px}
+#chartWrap svg{width:100%;height:auto;display:block;touch-action:pan-y}
+.chart-readout{font-family:var(--mono);font-size:12.5px;color:var(--cyan);min-height:20px;padding:2px 4px}
+.gridline{stroke:rgba(157,180,192,.14);stroke-width:1}
+.gridtxt{fill:var(--dim);font-size:10px;font-family:var(--mono)}
+.nightband{fill:rgba(2,8,16,.5)}
+.fishband{fill:rgba(255,176,32,.10);stroke:rgba(255,176,32,.35);stroke-width:1;stroke-dasharray:3 3}
+.fishband-icon{font-size:11px}
+.tideline{fill:none;stroke:url(#gLine);stroke-width:2.6;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(53,224,255,.5))}
+.tidearea{fill:url(#gArea)}
+.evdot{stroke:#041824;stroke-width:2}
+.evdot.high{fill:var(--aqua)}
+.evdot.low{fill:var(--blue)}
+.evtxt{fill:var(--foam);font-size:10.5px;font-family:var(--mono);font-weight:600}
+.evtxt tspan.h{fill:var(--mist)}
+.nowline{stroke:var(--neon);stroke-width:1.6;stroke-dasharray:4 4;opacity:.9}
+.nowdot{fill:var(--neon);stroke:#041824;stroke-width:2}
+.nowhalo{fill:none;stroke:var(--neon);stroke-width:2;opacity:.7;animation:halo 2s ease-out infinite}
+@keyframes halo{from{r:6;opacity:.8}to{r:16;opacity:0}}
+.sunmark{stroke:rgba(255,176,32,.5);stroke-width:1;stroke-dasharray:2 3}
+.suntxt{fill:var(--amber);font-size:10px;font-family:var(--mono)}
+.scrub line{stroke:var(--cyan);stroke-width:1;stroke-dasharray:3 3}
+.scrub circle{fill:var(--cyan);stroke:#041824;stroke-width:2}
+.scrub .tip rect{fill:rgba(4,24,36,.94);stroke:var(--line-strong);rx:7}
+.scrub .t1{fill:var(--foam);font-size:11px;font-family:var(--mono);font-weight:700}
+.scrub .t2{fill:var(--cyan);font-size:10px;font-family:var(--mono)}
+/* env cards */
+.env-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.env{padding:16px 18px;display:flex;flex-direction:column;gap:4px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s}
+.env:hover{transform:translateY(-4px);border-color:var(--line-strong);box-shadow:0 14px 34px rgba(1,6,12,.5),0 0 20px rgba(25,211,197,.12)}
+.env .ic{font-size:20px}
+.env .lab{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-weight:700}
+.env .val{font-family:var(--disp);font-size:26px;font-weight:700;color:var(--foam)}
+.env .val small{font-size:14px;color:var(--mist);font-weight:600}
+.env .sub{font-size:11.5px;color:var(--mist)}
+.env.water .val{color:var(--cyan)} .env.wind .val{color:var(--aqua)}
+.env.waves .val{color:var(--blue)} .env.sun .val{color:var(--amber);font-size:21px}
+.windarrow{display:inline-block;transition:transform .6s;font-size:15px;color:var(--aqua)}
+/* waves canvas */
+#waveCanvas{position:absolute;left:0;right:0;bottom:0;width:100%;height:150px;z-index:1;pointer-events:none}
+/* ============================================================
+   PESCA
+   ============================================================ */
+#pesca{--acc:var(--amber);padding:74px 0 30px}
+#pesca .sec-head h2 em{font-style:normal;color:var(--amber)}
+.fish-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:20px}
+.fish-main{padding:26px;position:relative;overflow:hidden;border-color:rgba(255,176,32,.25)}
+.fish-main::after{content:"🐟";position:absolute;font-size:44px;opacity:.1;top:20px;right:-60px;animation:swim 18s linear infinite}
+.fish-main::before{content:"🐠";position:absolute;font-size:30px;opacity:.1;bottom:30px;right:-40px;animation:swim 24s linear infinite;animation-delay:-9s}
+@keyframes swim{from{transform:translateX(0) scaleX(-1)}to{transform:translateX(-620px) scaleX(-1)}}
+.fish-top{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.ring{position:relative;width:92px;height:92px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--disp);font-weight:700;font-size:24px;color:var(--amber)}
+.ring .num small{font-size:9px;letter-spacing:.14em;color:var(--dim);font-weight:700}
+.fish-rate{display:flex;flex-direction:column;gap:5px}
+#fishRating{font-family:var(--disp);font-size:24px;font-weight:700;color:var(--amber)}
+.fish-rate .sub{font-size:12.5px;color:var(--mist);max-width:300px}
+.fish-dots{display:flex;gap:3px;font-size:15px}
+.fish-dots span{opacity:.18;filter:grayscale(1)}
+.fish-dots span.on{opacity:1;filter:none}
+.wins{margin-top:20px;border-top:1px dashed rgba(255,176,32,.3);padding-top:16px;display:flex;flex-direction:column;gap:12px}
+.win-cap{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);font-weight:700}
+#majorWins{font-family:var(--mono);font-size:clamp(19px,2.6vw,27px);font-weight:700;color:var(--foam);text-shadow:0 0 16px rgba(255,176,32,.3)}
+#majorWins b{color:var(--amber)}
+#minorWins{display:flex;gap:8px;flex-wrap:wrap}
+.fish-tip{margin-top:16px;font-size:13px;color:var(--mist);background:rgba(255,176,32,.06);border:1px solid rgba(255,176,32,.2);border-radius:var(--r-md);padding:12px 14px}
+.fish-tip b{color:var(--amber)}
+.best-card{padding:22px}
+.best-card h3{font-size:16px;margin-bottom:4px}
+.best-card .sub{font-size:12px;color:var(--dim);margin-bottom:14px}
+#bestDays{display:flex;flex-direction:column;gap:9px}
+.best-day{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:rgba(6,34,47,.6);border:1px solid var(--line);border-radius:var(--r-md);padding:11px 13px;color:var(--foam);transition:.25s}
+.best-day:hover{border-color:rgba(255,176,32,.5);background:rgba(255,176,32,.07);transform:translateX(4px)}
+.best-day .d{font-family:var(--disp);font-weight:700;font-size:14px;min-width:96px}
+.best-day .d small{display:block;color:var(--dim);font-weight:500;font-size:11px;font-family:var(--body)}
+.best-day .bar{flex:1;height:6px;border-radius:99px;background:rgba(11,58,82,.8);overflow:hidden}
+.best-day .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--amber),var(--coral))}
+.best-day .sc{font-family:var(--mono);font-weight:700;font-size:13px;color:var(--amber);min-width:30px;text-align:right}
+/* ============================================================
+   LUA
+   ============================================================ */
+#lua{--acc:var(--violet);padding:74px 0 30px}
+.lua-grid{display:grid;grid-template-columns:.95fr 1.5fr;gap:20px}
+.moon-card{padding:26px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;border-color:rgba(139,123,255,.3);position:relative;overflow:hidden}
+.moon-card::before{content:"";position:absolute;inset:auto -30% -55% -30%;height:340px;background:radial-gradient(ellipse,rgba(139,123,255,.18),transparent 70%);pointer-events:none}
+#moonBig svg{filter:drop-shadow(0 0 30px rgba(223,230,255,.35))}
+#moonName{font-family:var(--disp);font-size:24px;font-weight:700;color:var(--moon)}
+.moon-stats{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#moonEvents{width:100%;margin-top:10px;border-top:1px dashed rgba(139,123,255,.35);padding-top:14px;display:flex;flex-direction:column;gap:8px}
+.moon-ev{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mist);background:rgba(139,123,255,.06);border:1px solid rgba(139,123,255,.18);padding:8px 12px;border-radius:var(--r-sm)}
+.moon-ev b{color:var(--moon);font-weight:600;flex:1;text-align:left}
+.moon-ev .dt{font-family:var(--mono);font-size:12px;color:#b9aeff}
+.week-card{padding:22px}
+.week-card h3{font-size:16px}
+.week-card .sub{font-size:12px;color:var(--dim);margin:2px 0 16px}
+#moonWeek{display:grid;grid-template-columns:repeat(7,1fr);gap:9px}
+.mw{display:flex;flex-direction:column;align-items:center;gap:6px;padding:13px 6px;border-radius:var(--r-md);border:1px solid rgba(139,123,255,.18);background:rgba(8,28,44,.6);transition:.3s}
+.mw:hover{transform:translateY(-4px);border-color:rgba(139,123,255,.5);box-shadow:0 10px 24px rgba(1,6,12,.5)}
+.mw.today{border-color:var(--neon);box-shadow:0 0 16px rgba(57,255,20,.2)}
+.mw .wd{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.mw.today .wd{color:var(--neon)}
+.mw .dd{font-family:var(--disp);font-weight:700;font-size:15px}
+.mw .nm{font-size:9.5px;color:var(--mist);text-align:center;line-height:1.25;min-height:24px}
+.mw .il{font-family:var(--mono);font-size:10.5px;color:#b9aeff}
+.hemi-note{margin-top:14px;font-size:11.5px;color:var(--dim)}
+/* ============================================================
+   TÁBUA
+   ============================================================ */
+#tabua{--acc:var(--neon);padding:74px 0 40px}
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 16px;margin-bottom:16px}
+.tb-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:var(--r-sm);border:1px solid var(--line-strong);background:rgba(25,211,197,.07);color:var(--foam);font-size:13px;font-weight:600;transition:.22s}
+.tb-btn:hover:not(:disabled){background:rgba(25,211,197,.18);box-shadow:0 0 14px rgba(25,211,197,.25)}
+.tb-btn:disabled{opacity:.35;cursor:not-allowed}
+.tb-btn.neon{border-color:rgba(57,255,20,.45);background:rgba(57,255,20,.08);color:var(--neon)}
+.tb-btn.neon:hover{background:rgba(57,255,20,.16);box-shadow:0 0 16px rgba(57,255,20,.3)}
+.tb-arrow{font-size:16px;padding:9px 13px;font-family:var(--mono)}
+select.tb,input.tb{padding:9px 12px;border-radius:var(--r-sm);border:1px solid var(--line-strong);background:#06222f;color:var(--foam);font-size:13px;font-family:var(--body);font-weight:600}
+select.tb{min-width:190px}
+input.tb{color-scheme:dark;font-family:var(--mono)}
+.year-tabs{display:inline-flex;border:1px solid var(--line-strong);border-radius:var(--r-sm);overflow:hidden}
+.year-tabs button{padding:9px 15px;background:transparent;border:none;color:var(--mist);font-family:var(--disp);font-weight:700;font-size:13.5px;transition:.22s}
+.year-tabs button.active{background:linear-gradient(90deg,var(--aqua),var(--cyan));color:#03222a}
+.toggle{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;font-weight:600;color:var(--mist);cursor:pointer;user-select:none}
+.toggle input{position:absolute;opacity:0;width:0}
+.toggle .tk{width:38px;height:21px;border-radius:99px;background:rgba(11,58,82,.9);border:1px solid var(--line-strong);position:relative;transition:.25s;flex:none}
+.toggle .tk::after{content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:var(--mist);transition:.25s}
+.toggle input:checked + .tk{background:rgba(57,255,20,.25);border-color:var(--neon)}
+.toggle input:checked + .tk::after{left:19px;background:var(--neon);box-shadow:0 0 8px rgba(57,255,20,.7)}
+.toggle input:focus-visible + .tk{outline:2px solid var(--neon);outline-offset:2px}
+.tb-spacer{flex:1}
+.month-title-row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:6px 2px 14px}
+#monthTitle{font-family:var(--disp);font-size:clamp(26px,4vw,38px);font-weight:700;letter-spacing:-.01em;
+  background:linear-gradient(90deg,var(--foam),var(--aqua));-webkit-background-clip:text;background-clip:text;color:transparent}
+#rowCount{font-size:12.5px;color:var(--dim);font-family:var(--mono)}
+.stats-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat{padding:13px 16px;border-radius:var(--r-md);border:1px solid var(--line);background:rgba(6,34,47,.55)}
+.stat .l{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:700}
+.stat .v{font-family:var(--disp);font-size:18px;font-weight:700;margin-top:2px}
+.stat .s{font-size:11px;color:var(--mist);font-family:var(--mono)}
+.stat.hi .v{color:var(--aqua)} .stat.lo .v{color:var(--blue)}
+.stat.sp .v{color:var(--neon)} .stat.fi .v{color:var(--amber)}
+.table-panel{overflow:hidden}
+.table-scroll{max-height:600px;overflow-y:auto;overscroll-behavior:contain}
+.thead,.tr{display:grid;grid-template-columns:92px 70px 1fr 168px 104px;gap:12px;align-items:center;padding:12px 18px}
+.thead{position:sticky;top:0;z-index:3;background:rgba(5,24,36,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line-strong);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-weight:700}
+.tr{border-bottom:1px solid rgba(25,211,197,.07);cursor:pointer;transition:background .2s,box-shadow .2s;position:relative}
+.tr:hover{background:rgba(25,211,197,.06)}
+.tr:focus-visible{outline:2px solid var(--neon);outline-offset:-2px}
+.tr.weekend{background:rgba(11,58,82,.22)}
+.tr.weekend:hover{background:rgba(25,211,197,.08)}
+.tr.today{background:linear-gradient(90deg,rgba(57,255,20,.09),rgba(25,211,197,.05));box-shadow:inset 3px 0 0 var(--neon)}
+.tr.spring .c-range .tag{color:var(--neon)}
+.c-day{display:flex;flex-direction:column;line-height:1.15}
+.c-day .n{font-family:var(--disp);font-weight:700;font-size:19px}
+.c-day .w{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+.today-badge{display:inline-block;font-size:8.5px;font-weight:800;letter-spacing:.14em;color:#03140a;background:var(--neon);border-radius:4px;padding:1.5px 5px;margin-top:3px;width:max-content;box-shadow:0 0 10px rgba(57,255,20,.5)}
+.c-moon{display:flex;flex-direction:column;align-items:center;gap:2px}
+.c-moon .il{font-size:10px;font-family:var(--mono);color:#b9aeff}
+.c-evs{display:flex;gap:7px;flex-wrap:wrap}
+.ev{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:12px;padding:5px 9px;border-radius:8px;border:1px solid;white-space:nowrap}
+.ev b{font-weight:700}
+.ev i{font-style:normal;font-size:11px;opacity:.85}
+.ev.high{color:var(--aqua);border-color:rgba(25,211,197,.35);background:rgba(25,211,197,.07)}
+.ev.low{color:#7fb3ff;border-color:rgba(63,140,255,.35);background:rgba(63,140,255,.07)}
+.c-range{display:flex;flex-direction:column;gap:4px}
+.c-range .bar{height:6px;border-radius:99px;background:rgba(11,58,82,.85);overflow:hidden}
+.c-range .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--aqua),var(--neon))}
+.c-range .meta{display:flex;justify-content:space-between;font-size:10.5px;font-family:var(--mono);color:var(--mist)}
+.c-range .tag{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:9.5px;color:var(--dim)}
+.tr.spring .c-range .bar i{box-shadow:0 0 8px rgba(57,255,20,.6)}
+.c-fish{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.c-fish .dots{font-size:11px;letter-spacing:1px}
+.c-fish .dots span{opacity:.16;filter:grayscale(1)}
+.c-fish .dots span.on{opacity:1;filter:none}
+.c-fish .sc{font-family:var(--mono);font-size:11px;color:var(--amber)}
+.empty-msg{padding:34px;text-align:center;color:var(--mist);font-size:14px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;padding:14px 18px;border-top:1px solid var(--line);font-size:11.5px;color:var(--mist)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.table-note{font-size:11.5px;color:var(--dim);margin-top:12px;padding:0 4px}
+/* ============================================================
+   DRAWER
+   ============================================================ */
+#scrim{position:fixed;inset:0;background:var(--scrim);backdrop-filter:blur(4px);z-index:1500;opacity:0;pointer-events:none;transition:opacity .35s}
+#scrim.open{opacity:1;pointer-events:auto}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,96vw);z-index:1600;background:linear-gradient(180deg,#051b29,#04141f);border-left:1px solid var(--line-strong);box-shadow:-30px 0 70px rgba(1,5,10,.6);transform:translateX(102%);transition:transform .42s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+#drawer.open{transform:none}
+.drawer-head{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.drawer-head .nav-d{padding:7px 11px;font-family:var(--mono)}
+#drawerClose{margin-left:auto;width:36px;height:36px;border-radius:50%;border:1px solid var(--line-strong);background:rgba(255,84,112,.08);color:var(--coral);font-size:15px;font-weight:700;transition:.25s}
+#drawerClose:hover{background:rgba(255,84,112,.2);box-shadow:0 0 14px rgba(255,84,112,.35)}
+.drawer-title{padding:16px 20px 4px;font-family:var(--disp);font-size:19px;font-weight:700;line-height:1.25}
+.drawer-chips{display:flex;gap:7px;flex-wrap:wrap;padding:10px 20px 6px}
+#drawerBody{flex:1;overflow-y:auto;padding:8px 20px 20px;display:flex;flex-direction:column;gap:16px}
+.d-sec{border:1px solid var(--line);border-radius:var(--r-md);padding:14px;background:rgba(6,34,47,.5)}
+.d-sec h4{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:10px;font-weight:700}
+.d-ev{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed rgba(25,211,197,.12);font-family:var(--mono);font-size:13.5px}
+.d-ev:last-child{border-bottom:none}
+.d-ev .ar{font-size:15px}
+.d-ev.high .ar{color:var(--aqua)} .d-ev.low .ar{color:var(--blue)}
+.d-ev b{min-width:52px}
+.d-ev .ty{flex:1;color:var(--mist);font-family:var(--body);font-size:12.5px}
+.d-ev .ht{color:var(--foam);font-weight:700}
+.d-row{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:5px 0;color:var(--mist)}
+.d-row b{color:var(--foam);font-family:var(--mono);font-size:12.5px;text-align:right}
+.d-chart svg{width:100%;height:auto;display:block;touch-action:pan-y}
+.d-actions{display:flex;gap:10px;padding:14px 20px;border-top:1px solid var(--line);background:rgba(4,18,28,.8)}
+.d-actions .tb-btn{flex:1;justify-content:center}
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer{position:relative;z-index:2;margin-top:30px}
+.foot-wave{display:block;width:100%;height:70px}
+.foot-in{background:linear-gradient(180deg,rgba(6,32,45,.9),rgba(3,13,21,.98));border-top:1px solid rgba(57,255,20,.15);padding:36px 22px 30px;text-align:center}
+.foot-cap{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);font-weight:700;margin-bottom:10px}
+/* endereço do site em VERDE NEON (pedido explícito) */
+.foot-link{
+  display:inline-block;font-family:var(--mono);font-weight:700;font-size:clamp(15px,2.6vw,21px);
+  color:#39ff14;text-decoration:none;letter-spacing:.02em;
+  text-shadow:0 0 10px rgba(57,255,20,.65),0 0 28px rgba(57,255,20,.35);
+  padding:6px 14px;border-radius:10px;border:1px solid rgba(57,255,20,.35);background:rgba(57,255,20,.05);
+  transition:.3s}
+.foot-link:hover{color:#7dff5e;text-shadow:0 0 14px rgba(57,255,20,.9),0 0 44px rgba(57,255,20,.55);border-color:rgba(57,255,20,.7);background:rgba(57,255,20,.1);transform:translateY(-2px)}
+.foot-disc{max-width:640px;margin:18px auto 0;font-size:11.5px;color:var(--dim);line-height:1.6}
+.foot-meta{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:16px;font-size:11.5px;color:var(--mist)}
+.top-btn{margin-top:18px}
+/* ============================================================
+   TOASTS
+   ============================================================ */
+#toasts{position:fixed;left:18px;bottom:18px;z-index:2500;display:flex;flex-direction:column;gap:9px;max-width:min(360px,88vw)}
+.toast{display:flex;align-items:center;gap:10px;background:rgba(5,26,38,.95);border:1px solid rgba(57,255,20,.4);border-radius:var(--r-md);padding:12px 15px;font-size:13px;color:var(--foam);box-shadow:0 14px 40px rgba(1,5,10,.6),0 0 18px rgba(57,255,20,.12);animation:toastin .35s cubic-bezier(.2,.8,.2,1)}
+.toast.out{opacity:0;transform:translateY(10px);transition:.35s}
+@keyframes toastin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* ============================================================
+   RESPONSIVO
+   ============================================================ */
+@media (max-width:1020px){
+  .hero-grid,.fish-grid,.lua-grid{grid-template-columns:1fr}
+  #moonWeek{grid-template-columns:repeat(7,minmax(96px,1fr));overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+  .mw{scroll-snap-align:start}
+}
+@media (max-width:860px){
+  .env-grid,.stats-strip{grid-template-columns:repeat(2,1fr)}
+  .thead{display:none}
+  .table-scroll{max-height:none}
+  .tr{grid-template-columns:1fr auto;grid-template-areas:"day moon" "evs evs" "range fish";gap:10px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r-md);margin:10px 12px}
+  .tr.today{box-shadow:inset 0 3px 0 var(--neon)}
+  .c-day{grid-area:day;flex-direction:row;align-items:center;gap:9px}
+  .c-day .n{font-size:22px}
+  .c-moon{grid-area:moon;flex-direction:row;gap:7px}
+  .c-evs{grid-area:evs}
+  .ev{flex:1;justify-content:center;min-width:118px}
+  .c-range{grid-area:range}
+  .c-fish{grid-area:fish}
+  .hide-sm{display:none}
+  nav.links{order:3;width:100%;margin-left:0}
+  .nav-right{margin-left:auto}
+  main{padding-top:118px}
+  section{scroll-margin-top:126px}
+}
+@media (max-width:480px){
+  .wrap{padding:0 14px}
+  .nav-in{padding:8px 14px;gap:10px}
+  #clock{font-size:10.5px}
+  .gauge,.chart-card,.fish-main,.moon-card,.best-card,.week-card{padding:18px 15px}
+  .toolbar{padding:12px}
+  select.tb{min-width:150px;flex:1}
+  input.tb{flex:1;min-width:140px}
+  .env .val{font-size:22px}
+  .d-actions{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#tabua">Pular para a tábua de marés</a>
+
+<!-- defs SVG globais -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#19d3c5"/><stop offset=".55" stop-color="#35e0ff"/><stop offset="1" stop-color="#3f8cff"/>
+    </linearGradient>
+    <linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#19d3c5" stop-opacity=".34"/><stop offset=".6" stop-color="#0b3a52" stop-opacity=".22"/><stop offset="1" stop-color="#0b3a52" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gRing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb020"/><stop offset="1" stop-color="#ff5470"/>
+    </linearGradient>
+    <radialGradient id="gMoon" cx=".38" cy=".34" r="1">
+      <stop offset="0" stop-color="#fdfbef"/><stop offset=".55" stop-color="#dfe6ff"/><stop offset="1" stop-color="#aebadf"/>
+    </radialGradient>
+  </defs>
+</svg>
+
+<div class="stars" aria-hidden="true"></div>
+<div class="aurora a" aria-hidden="true"></div>
+<div class="aurora b" aria-hidden="true"></div>
+<div class="aurora c" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#agora" aria-label="Marés Búzios — início">
+      <span class="mark">🌊</span>
+      <span class="t">Marés <b>Búzios</b><br><span class="of">OFICIAL</span></span>
+    </a>
+    <nav class="links" aria-label="Seções">
+      <a class="nav-link active" href="#agora" data-sec="agora">Agora</a>
+      <a class="nav-link" href="#pesca" data-sec="pesca">🎣 Pesca</a>
+      <a class="nav-link" href="#lua" data-sec="lua">🌙 Lua</a>
+      <a class="nav-link" href="#tabua" data-sec="tabua">📅 Tábua 2027</a>
+    </nav>
+    <div class="nav-right">
+      <span id="clock" class="mono" aria-label="Horário local">--</span>
+      <button id="soundBtn" class="sound-btn" aria-pressed="true" title="Ligar/desligar o som do mar">🔊 <span class="hide-sm">Som do mar</span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ================= AGORA ================= -->
+  <section id="agora">
+    <div class="wrap">
+      <div class="loc-row reveal" style="--d:.02s">
+        <span class="loc">📍 Praia de Búzios • Nísia Floresta/RN</span>
+        <span class="chip cyan">UTC−3</span>
+        <span class="chip neon">✓ Previsões 2027 · dez 2026 → dez 2027</span>
+        <span class="boot" id="bootStatus">⏳ Sintonizando o mar…</span>
+      </div>
+      <div class="hero-grid">
+        <div class="glass gauge reveal" style="--d:.08s">
+          <span class="trend up" id="trendBadge"><span class="ar">↑</span> Maré SUBINDO</span>
+          <div class="height-line"><span id="heightVal">+0,00</span><span class="height-unit">m</span></div>
+          <div class="height-cap">altura atual sobre o nível de redução</div>
+          <div class="meta-chips">
+            <span class="chip" id="coefChip">Coef. —</span>
+            <span class="chip" id="rangeChip">Amplitude —</span>
+            <span class="chip violet" id="moonNowChip">🌙 —</span>
+          </div>
+          <div class="next-block">
+            <span class="next-cap">Próximo evento em</span>
+            <div class="cd-row">
+              <span id="countdown">--:--:--</span>
+              <span id="nextEventLabel">—</span>
+            </div>
+            <div class="progress" aria-hidden="true"><div id="nextEventBar"></div></div>
+            <span id="afterEventLabel">Próxima maré: —</span>
+          </div>
+        </div>
+        <div class="glass chart-card reveal" style="--d:.16s">
+          <div class="chart-head">
+            <span class="chart-title">Curva de maré · hoje <small>passe o dedo/cursor para explorar</small></span>
+            <span class="chip amber">🎣 janelas fortes</span>
+          </div>
+          <div id="chartWrap" data-chart></div>
+          <div class="chart-readout" id="chartReadout">—</div>
+        </div>
+      </div>
+      <div class="env-grid">
+        <div class="glass env water reveal" style="--d:.22s"><span class="ic">🌡</span><span class="lab">Água</span><span class="val" id="waterVal">--°C</span><span class="sub" id="waterSub">estimativa sazonal · superfície</span></div>
+        <div class="glass env wind reveal" style="--d:.28s"><span class="ic">💨</span><span class="lab">Vento</span><span class="val"><span id="windVal">--</span> <small>km/h</small> <span class="windarrow" id="windArrow">➤</span></span><span class="sub" id="windSub">—</span></div>
+        <div class="glass env waves reveal" style="--d:.34s"><span class="ic">🌊</span><span class="lab">Ondas</span><span class="val"><span id="waveVal">--</span> <small>m</small></span><span class="sub" id="waveSub">—</span></div>
+        <div class="glass env sun reveal" style="--d:.40s"><span class="ic">☀️</span><span class="lab">Sol</span><span class="val" id="sunVal">--:-- / --:--</span><span class="sub" id="sunSub">—</span></div>
+      </div>
+    </div>
+    <canvas id="waveCanvas" aria-hidden="true"></canvas>
+  </section>
+
+  <!-- ================= PESCA ================= -->
+  <section id="pesca">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="kicker">Solunar · teoria das marés lunares</div>
+          <h2>🎣 Melhores horários para <em>pesca</em></h2>
+        </div>
+        <p class="sub">Janelas calculadas pelos trânsitos da lua (maiores) e pelo nascer/pôr lunar (menores), reforçadas pelas marés de sizígia.</p>
+      </div>
+      <div class="fish-grid">
+        <div class="glass fish-main reveal" style="--d:.06s">
+          <div class="fish-top">
+            <div class="ring" aria-hidden="true">
+              <svg width="92" height="92" viewBox="0 0 92 92">
+                <circle cx="46" cy="46" r="38" fill="none" stroke="rgba(11,58,82,.9)" stroke-width="8"/>
+                <circle id="fishMeterFill" cx="46" cy="46" r="38" fill="none" stroke="url(#gRing)" stroke-width="8" stroke-linecap="round" stroke-dasharray="238.76" stroke-dashoffset="238.76"/>
+              </svg>
+              <span class="num"><span id="fishScoreNum">--</span><small>ÍNDICE</small></span>
+            </div>
+            <div class="fish-rate">
+              <span id="fishRating">—</span>
+              <div class="fish-dots" id="fishDots" aria-hidden="true"><span>🐟</span><span>🐟</span><span>🐟</span><span>🐟</span><span>🐟</span></div>
+              <span class="sub" id="fishDayCap">atividade prevista para hoje</span>
+            </div>
+          </div>
+          <div class="wins">
+            <div>
+              <div class="win-cap">Períodos maiores · hoje</div>
+              <div id="majorWins">--:-- • --:--</div>
+            </div>
+            <div>
+              <div class="win-cap">Períodos menores</div>
+              <div id="minorWins"></div>
+            </div>
+          </div>
+          <p class="fish-tip" id="fishTip">—</p>
+        </div>
+        <div class="glass best-card reveal" style="--d:.14s">
+          <h3>Melhores dias à frente</h3>
+          <p class="sub">próximos 14 dias · toque para abrir o dia completo</p>
+          <div id="bestDays"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LUA ================= -->
+  <section id="lua">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="kicker">Céu de Nísia Floresta</div>
+          <h2>🌙 Fases da Lua • Próximos 7 Dias</h2>
+        </div>
+        <p class="sub">A lua comanda as marés: nova e cheia trazem sizígias — as marés mais amplas e os melhores dias de pesca.</p>
+      </div>
+      <div class="lua-grid">
+        <div class="glass moon-card reveal" style="--d:.06s">
+          <div id="moonBig" aria-hidden="true"></div>
+          <div id="moonName">—</div>
+          <div class="moon-stats">
+            <span class="chip violet" id="moonIllum">—% iluminada</span>
+            <span class="chip" id="moonAge">idade — d</span>
+          </div>
+          <div id="moonEvents"></div>
+        </div>
+        <div class="glass week-card reveal" style="--d:.14s">
+          <h3>Semana lunar</h3>
+          <p class="sub">iluminação do disco ao meio-dia local</p>
+          <div id="moonWeek"></div>
+          <p class="hemi-note">🇧🇷 Vista do hemisfério sul — o lado iluminado cresce da esquerda para a direita. Datas de fase são médias astronômicas (±algumas horas).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TÁBUA ================= -->
+  <section id="tabua">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="kicker">Dezembro 2026 → Dezembro 2027 · 13 meses</div>
+          <h2>📅 Tábua de Marés</h2>
+        </div>
+        <p class="sub">Previsão harmônica completa para todo o ano de 2027. Toque em qualquer dia para abrir a curva, as janelas de pesca e exportar.</p>
+      </div>
+
+      <div class="glass toolbar reveal" style="--d:.05s" role="group" aria-label="Controles da tábua">
+        <button class="tb-btn tb-arrow" id="prevM" aria-label="Mês anterior">‹</button>
+        <select class="tb" id="monthSel" aria-label="Escolher mês"></select>
+        <button class="tb-btn tb-arrow" id="nextM" aria-label="Próximo mês">›</button>
+        <div class="year-tabs" role="group" aria-label="Ano">
+          <button data-y="2026" id="y2026">2026</button>
+          <button data-y="2027" id="y2027">2027</button>
+        </div>
+        <input type="date" class="tb" id="dateJump" min="2026-12-01" max="2027-12-31" aria-label="Ir para uma data">
+        <button class="tb-btn" id="todayBtn">◉ Hoje</button>
+        <label class="toggle"><input type="checkbox" id="springToggle"><span class="tk"></span> Só sizígias</label>
+        <span class="tb-spacer"></span>
+        <button class="tb-btn neon" id="csvBtn">⬇ Exportar CSV</button>
+      </div>
+
+      <div class="month-title-row reveal" style="--d:.08s">
+        <h3 id="monthTitle">—</h3>
+        <span id="rowCount">—</span>
+      </div>
+
+      <div class="stats-strip reveal" style="--d:.1s">
+        <div class="stat hi"><div class="l">Maior preia-mar</div><div class="v" id="stHi">—</div><div class="s" id="stHiD">—</div></div>
+        <div class="stat lo"><div class="l">Menor baixa-mar</div><div class="v" id="stLo">—</div><div class="s" id="stLoD">—</div></div>
+        <div class="stat sp"><div class="l">Dias de sizígia</div><div class="v" id="stSp">—</div><div class="s">coef. ≥ 95</div></div>
+        <div class="stat fi"><div class="l">Melhor pesca</div><div class="v" id="stFi">—</div><div class="s" id="stFiD">—</div></div>
+      </div>
+
+      <div class="glass table-panel reveal" style="--d:.14s">
+        <div class="table-scroll" id="tableScroll">
+          <div class="thead" role="row">
+            <span>Dia</span><span style="text-align:center">Lua</span><span>Marés · hora · altura</span><span>Amplitude / coef.</span><span style="text-align:right">Pesca</span>
+          </div>
+          <div id="tableBody" role="rowgroup"></div>
+          <div class="empty-msg" id="emptyMsg" hidden>Nenhuma sizígia encontrada neste mês com o filtro atual.</div>
+        </div>
+        <div class="legend">
+          <span><span class="dot" style="background:var(--aqua)"></span>↑ Preia-mar</span>
+          <span><span class="dot" style="background:var(--blue)"></span>↓ Baixa-mar</span>
+          <span><span class="dot" style="background:var(--amber)"></span>🎣 janela forte</span>
+          <span><span class="dot" style="background:var(--neon)"></span>Sizígia (coef. ≥ 95)</span>
+          <span><span class="dot" style="background:var(--violet)"></span>Quadratura (coef. ≤ 55)</span>
+        </div>
+      </div>
+      <p class="table-note">Horários locais (UTC−3) · alturas em metros sobre o nível de redução · modelo harmônico local (M2·S2·N2·K1·O1). Período disponível: <b style="color:var(--aqua)">01 dez 2026 → 31 dez 2027</b>.</p>
+    </div>
+  </section>
+</main>
+
+<!-- ================= DRAWER ================= -->
+<div id="scrim"></div>
+<aside id="drawer" role="dialog" aria-modal="true" aria-label="Detalhes do dia">
+  <div class="drawer-head">
+    <button class="tb-btn nav-d" id="dPrev" aria-label="Dia anterior">‹ dia</button>
+    <button class="tb-btn nav-d" id="dNext" aria-label="Próximo dia">dia ›</button>
+    <button id="drawerClose" aria-label="Fechar detalhes">✕</button>
+  </div>
+  <div class="drawer-title" id="drawerTitle">—</div>
+  <div class="drawer-chips" id="drawerChips"></div>
+  <div id="drawerBody"></div>
+  <div class="d-actions">
+    <button class="tb-btn" id="dCopy" data-action="copy">📋 Copiar resumo</button>
+    <button class="tb-btn neon" id="dCsv" data-action="csv">⬇ CSV do dia</button>
+  </div>
+</aside>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <svg class="foot-wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,40 C240,80 480,0 720,30 C960,60 1200,10 1440,45 L1440,70 L0,70 Z" fill="rgba(6,32,45,.9)"/>
+    <path d="M0,52 C260,20 520,70 780,42 C1040,14 1240,58 1440,32" fill="none" stroke="rgba(57,255,20,.35)" stroke-width="1.6"/>
+  </svg>
+  <div class="foot-in">
+    <div class="foot-cap">Um projeto de</div>
+    <a class="foot-link" href="https://www.medeirosealbuquerqueadv.com.br" target="_blank" rel="noopener">www.medeirosealbuquerqueadv.com.br</a>
+    <p class="foot-disc">Previsões geradas por modelo harmônico local, com fins de planejamento de pesca e lazer. Para navegação, confira sempre as Tábuas de Maré oficiais da DHN — Marinha do Brasil. Ventos, ondas e temperatura da água são estimativas climatológicas.</p>
+    <div class="foot-meta">
+      <span>🌊 Marés Búzios © 2026–2027</span>
+      <span>📍 Praia de Búzios • Nísia Floresta/RN</span>
+      <span>🗓 Previsões: dez 2026 → dez 2027</span>
+    </div>
+    <button class="tb-btn top-btn" id="topBtn">↑ Voltar ao topo</button>
+  </div>
+</footer>
+
+<div id="toasts" aria-live="polite"></div>
+<noscript><div style="position:fixed;inset:0;background:#041824;color:#eaf6f6;display:flex;align-items:center;justify-content:center;z-index:5000;padding:30px;text-align:center">Ative o JavaScript para calcular as marés de Búzios.</div></noscript>
+
+<script>
+(function(){
+'use strict';
+/* ============================================================
+   1 · UTILITÁRIOS E TEMPO LOCAL DA PRAIA (UTC−3)
+   ============================================================ */
+var RAD=Math.PI/180, HOURS=36e5;
+var WD=['dom','seg','ter','qua','qui','sex','sáb'];
+var WDF=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+var MO=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+var MOS=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+function p2(n){return (n<10?'0':'')+n;}
+function clamp(v,a,b){return v<a?a:(v>b?b:v);}
+function nowBeach(){
+  try{
+    var s=new Date().toLocaleString('en-US',{timeZone:'America/Fortaleza'});
+    var d=new Date(s);
+    if(!isNaN(d.getTime())) return d;
+  }catch(e){}
+  var u=Date.now(), o=new Date().getTimezoneOffset();
+  return new Date(u-3*36e5+o*6e4);
+}
+/* "hora-frame": horas locais da praia codificadas como UTC (getters UTC) */
+function hoursOf(d){return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),d.getHours(),d.getMinutes(),d.getSeconds())/HOURS + d.getMilliseconds()/HOURS;}
+function dayStart(y,m,d){return Date.UTC(y,m,d)/HOURS;}
+function keyOf(y,m,d){return y+'-'+p2(m+1)+'-'+p2(d);}
+function parseKey(k){var a=k.split('-');return {y:+a[0],m:+a[1]-1,d:+a[2]};}
+function keyFromT(t){var d=new Date(t*HOURS);return keyOf(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate());}
+function fmtT(t){var d=new Date(t*HOURS);return p2(d.getUTCHours())+':'+p2(d.getUTCMinutes());}
+function fmtHourDec(h){h=((h%24)+24)%24;var hh=Math.floor(h),mm=Math.round((h-hh)*60);if(mm===60){mm=0;hh=(hh+1)%24;}return p2(hh)+':'+p2(mm);}
+function fmtM(h){return h.toFixed(2).replace('.',',')+' m';}
+function fmtDur(h){var s=Math.max(0,Math.round(h*3600));return p2(Math.floor(s/3600))+':'+p2(Math.floor(s%3600/60))+':'+p2(s%60);}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296;};}
+function $(id){return document.getElementById(id);}
+var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ============================================================
+   2 · ASTRONOMIA — sol, lua e modelo harmônico de maré
+   ============================================================ */
+var LAT=-6.04, LON=-35.10;
+var SYN=29.530588853;                          // mês sinódico (dias)
+var NM0=Date.UTC(2000,0,6,18,14)/HOURS+3;      // lua nova de referência (frame local)
+var T0=dayStart(2026,11,1);                    // época do modelo
+var Z0=1.32, LAG=2.8;                          // nível médio e atraso da preia-mar
+
+function moonAgeDays(t){var a=((t-NM0)/24)%SYN;if(a<0)a+=SYN;return a;}
+function moonIllum(frac){return (1-Math.cos(2*Math.PI*frac))/2;}
+var PH_NAMES=['Nova','Crescente côncava','Quarto crescente','Crescente gibosa','Cheia','Minguante gibosa','Quarto minguante','Minguante côncava'];
+var PH_SHORT=['Nova','Cresc. côncava','Q. crescente','Cresc. gibosa','Cheia','Ming. gibosa','Q. minguante','Ming. côncava'];
+function phaseIdx(frac){return Math.round(frac*8)%8;}
+
+function sunTimes(y,m,d){
+  var doy=Math.round((dayStart(y,m,d)-dayStart(y,0,1))/24)+1;
+  var g=2*Math.PI/365*(doy-1+0.5);
+  var eq=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g));
+  var decl=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g);
+  var cosH=Math.cos(90.833*RAD)/(Math.cos(LAT*RAD)*Math.cos(decl))-Math.tan(LAT*RAD)*Math.tan(decl);
+  var ha=Math.acos(clamp(cosH,-1,1))/RAD;                 // graus
+  var noon=12-(LON+45)/15-eq/60;                          // meio-dia solar local
+  return {rise:noon-ha*4/60, set:noon+ha*4/60, noon:noon, len:ha*8/60, doy:doy};
+}
+
+/* constituintes harmônicos — travados à sizígia de referência */
+var CONS=(function(){
+  var k=Math.round((T0-NM0)/(SYN*24)), tNM=NM0+k*SYN*24;
+  var cand=Math.floor(tNM/24)*24+11.34, tTr=cand;
+  [cand-24,cand+24].forEach(function(c){if(Math.abs(c-tNM)<Math.abs(tTr-tNM))tTr=c;});
+  var target=tTr+LAG;
+  return [
+    {w:28.9841042,A:0.86,ph:-28.9841042*(target-T0)},   // M2 lunar principal
+    {w:30.0,      A:0.31,ph:-30.0*(target-T0)},          // S2 solar principal
+    {w:28.4397295,A:0.16,ph:-28.4397295*(target-T0)-40}, // N2 elíptica lunar
+    {w:15.0410686,A:0.065,ph:35},                        // K1 luni-solar diurna
+    {w:13.9430356,A:0.05,ph:-80}                         // O1 lunar diurna
+  ];
+})();
+function tideH(t){var h=Z0;for(var i=0;i<CONS.length;i++){var c=CONS[i];h+=c.A*Math.cos((c.w*(t-T0)+c.ph)*RAD);}return h;}
+function tideD(t){var d=0;for(var i=0;i<CONS.length;i++){var c=CONS[i];d-=c.A*c.w*Math.sin((c.w*(t-T0)+c.ph)*RAD);}return d;}
+function tideEvents(tA,tB){
+  var out=[],step=0.1,prev=tideD(tA),t,cur;
+  for(t=tA+step;t<=tB+1e-9;t+=step){
+    cur=tideD(t);
+    if((prev>0&&cur<=0)||(prev<0&&cur>=0)){
+      var lo=t-step,hi=t;
+      for(var i=0;i<40;i++){var mid=(lo+hi)/2,dm=tideD(mid);if((prev>0)===(dm>0))lo=mid;else hi=mid;}
+      var tm=(lo+hi)/2;
+      if(tm>tA&&tm<=tB) out.push({t:tm,h:tideH(tm),type:tideD(tm-0.05)>0?'high':'low'});
+    }
+    prev=cur;
+  }
+  return out;
+}
+
+/* ============================================================
+   3 · DADOS POR DIA (cache) — período: dez 2026 → dez 2027
+   ============================================================ */
+var RANGE=[];RANGE.push({y:2026,m:11});for(var mm=0;mm<12;mm++)RANGE.push({y:2027,m:mm});
+var RMIN=dayStart(2026,11,1), RMAX=dayStart(2028,0,1);
+function inRange(y,m){return RANGE.some(function(r){return r.y===y&&r.m===m;});}
+function monthIdx(y,m){for(var i=0;i<RANGE.length;i++)if(RANGE[i].y===y&&RANGE[i].m===m)return i;return -1;}
+
+var dayCache={};
+function dayData(y,m,d){
+  var key=keyOf(y,m,d);
+  if(dayCache[key])return dayCache[key];
+  var st=dayStart(y,m,d);
+  var evs=tideEvents(st-0.05,st+24.05).filter(function(e){return e.t>=st&&e.t<st+24;});
+  var sun=sunTimes(y,m,d);
+  var age=moonAgeDays(st+12), frac=age/SYN, illum=moonIllum(frac);
+  var lag=age*0.8412;
+  var transit=(sun.noon+lag)%24, anti=(transit+12.4206)%24;
+  var mrise=(sun.rise+lag)%24, mset=(sun.set+lag)%24;
+  function win(c,r){return [((c-r)%24+24)%24,((c+r)%24+24)%24];}
+  var majors=[win(transit,1),win(anti,1)].sort(function(a,b){return a[0]-b[0];});
+  var minors=[win(mrise,0.5),win(mset,0.5)].sort(function(a,b){return a[0]-b[0];});
+  var hs=evs.map(function(e){return e.h;});
+  var range=hs.length?Math.max.apply(null,hs)-Math.min.apply(null,hs):0;
+  var coeff=clamp(Math.round(30+(range-0.9)/2*85),20,120);
+  var tag=coeff>=95?'sizigia':(coeff<=55?'quadratura':'media');
+  var rng=mulberry32(y*372+m*31+d+7);
+  var dirs=['NE','NE','ENE','NNE','NE','E'];
+  var dir=dirs[Math.floor(rng()*dirs.length)];
+  var wind=12+rng()*10, gust=wind+6+rng()*8, wave=0.9+rng()*0.8, per=7+rng()*3;
+  var water=27.4+1.2*Math.cos(2*Math.PI*(sun.doy-75)/365)+(rng()-0.5)*0.3;
+  var dMin=Math.min(frac,1-frac,Math.abs(frac-0.5));
+  var score=clamp(Math.round(100-dMin*4*55)+(wind<16?4:0),30,100);
+  var rating=score>=85?'Excelente':(score>=70?'Boa':(score>=55?'Regular':'Fraca'));
+  var data={key:key,y:y,m:m,d:d,start:st,evs:evs,sun:sun,age:age,frac:frac,illum:illum,
+    phIdx:phaseIdx(frac),majors:majors,minors:minors,range:range,coeff:coeff,tag:tag,
+    wind:wind,gust:gust,dir:dir,wave:wave,per:per,water:water,score:score,rating:rating,
+    wd:new Date(st*HOURS).getUTCDay()};
+  dayCache[key]=data;
+  return data;
+}
+function monthDays(y,m){
+  var n=new Date(Date.UTC(y,m+1,0)).getUTCDate(),arr=[];
+  for(var d=1;d<=n;d++)arr.push(dayData(y,m,d));
+  return arr;
+}
+
+/* ============================================================
+   4 · SVG DA LUA (vista do hemisfério sul)
+   ============================================================ */
+function moonSVG(frac,size,glow){
+  var r=size/2-2, c=size/2;
+  var cosv=Math.cos(2*Math.PI*frac), rx=Math.max(0.4,Math.abs(cosv)*r);
+  var litLeft=frac<0.5;
+  var outer=litLeft?0:1;
+  var inner=litLeft?(cosv>0?1:0):(cosv>0?0:1);
+  var lit='M '+c+' '+(c-r)+' A '+r+' '+r+' 0 0 '+outer+' '+c+' '+(c+r)+' A '+rx.toFixed(2)+' '+r+' 0 0 '+inner+' '+c+' '+(c-r)+' Z';
+  var cr='';
+  if(size>=40){
+    cr='<g fill="rgba(6,20,35,.16)">'
+      +'<circle cx="'+(c-r*0.3)+'" cy="'+(c-r*0.25)+'" r="'+(r*0.16)+'"/>'
+      +'<circle cx="'+(c+r*0.28)+'" cy="'+(c+r*0.32)+'" r="'+(r*0.12)+'"/>'
+      +'<circle cx="'+(c+r*0.12)+'" cy="'+(c-r*0.42)+'" r="'+(r*0.09)+'"/>'
+      +'<circle cx="'+(c-r*0.42)+'" cy="'+(c+r*0.38)+'" r="'+(r*0.08)+'"/></g>';
+  }
+  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'" aria-hidden="true">'
+    +'<circle cx="'+c+'" cy="'+c+'" r="'+r+'" fill="#141f38" stroke="rgba(139,123,255,.4)" stroke-width="1"/>'
+    +'<path d="'+lit+'" fill="url(#gMoon)"'+(glow?' style="filter:drop-shadow(0 0 8px rgba(223,230,255,.6))"':'')+'/>'
+    +cr+'</svg>';
+}
+
+/* ============================================================
+   5 · GRÁFICO DE MARÉ (SVG interativo)
+   ============================================================ */
+var CW=720,CH=250,PL=46,PR=14,PT=26,PB=30,PW=CW-PL-PR,PHh=CH-PT-PB,YMIN=-0.35,YMAX=3.05;
+function cx(t,st){return PL+(t-st)/24*PW;}
+function cy(h){return PT+(YMAX-h)/(YMAX-YMIN)*PHh;}
+function chartSVG(day,isToday){
+  var st=day.start,s='',i,t,h;
+  for(i=0;i<=24;i+=3){
+    var x=cx(st+i,st);
+    s+='<line class="gridline" x1="'+x+'" y1="'+PT+'" x2="'+x+'" y2="'+(CH-PB)+'"/>'
+      +'<text class="gridtxt" x="'+x+'" y="'+(CH-PB+16)+'" text-anchor="middle">'+p2(i%24)+'</text>';
+  }
+  for(i=0;i<=3;i++){
+    var y=cy(i);
+    s+='<line class="gridline" x1="'+PL+'" y1="'+y+'" x2="'+(CW-PR)+'" y2="'+y+'"/>'
+      +'<text class="gridtxt" x="'+(PL-8)+'" y="'+(y+3)+'" text-anchor="end">'+i+'m</text>';
+  }
+  s+='<rect class="nightband" x="'+PL+'" y="'+PT+'" width="'+(cx(st+day.sun.rise,st)-PL)+'" height="'+PHh+'"/>'
+    +'<rect class="nightband" x="'+cx(st+day.sun.set,st)+'" y="'+PT+'" width="'+(CW-PR-cx(st+day.sun.set,st))+'" height="'+PHh+'"/>';
+  day.majors.forEach(function(w){
+    var a=w[0],b=w[1];if(b<a)b+=24;
+    var x1=cx(st+clamp(a,0,24),st),x2=cx(st+clamp(b,0,24),st);
+    if(x2-x1>4){
+      s+='<rect class="fishband" x="'+x1+'" y="'+PT+'" width="'+(x2-x1)+'" height="'+PHh+'" rx="4"/>';
+      if(x2-x1>26)s+='<text class="fishband-icon" x="'+((x1+x2)/2-6)+'" y="'+(PT+14)+'">🎣</text>';
+    }
+  });
+  var line='',area='';
+  for(i=0;i<=144;i++){
+    t=st+i/6;h=tideH(t);
+    var X=cx(t,st).toFixed(1),Y=cy(h).toFixed(1);
+    line+=(i?'L':'M')+X+' '+Y+' ';
+  }
+  area=line+'L '+(CW-PR)+' '+cy(YMIN)+' L '+PL+' '+cy(YMIN)+' Z';
+  s+='<path class="tidearea" d="'+area+'"/><path class="tideline" d="'+line+'"/>';
+  [['rise','☀ '],['set','☀ ']].forEach(function(k){
+    var x=cx(st+day.sun[k[0]],st);
+    s+='<line class="sunmark" x1="'+x+'" y1="'+PT+'" x2="'+x+'" y2="'+(CH-PB)+'"/>'
+      +'<text class="suntxt" x="'+(x+3)+'" y="'+(CH-PB-5)+'">'+fmtHourDec(day.sun[k[0]])+'</text>';
+  });
+  day.evs.forEach(function(e){
+    var x=cx(e.t,st),y=cy(e.h),up=e.type==='high';
+    var anchor=x<PL+52?'start':(x>CW-PR-52?'end':'middle');
+    var tx=anchor==='start'?x-4:(anchor==='end'?x+4:x);
+    s+='<circle class="evdot '+e.type+'" cx="'+x+'" cy="'+y+'" r="4.5"/>'
+      +'<text class="evtxt" x="'+tx+'" y="'+(up?y-10:y+18)+'" text-anchor="'+anchor+'">'+fmtT(e.t)+' <tspan class="h">· '+e.h.toFixed(2).replace('.',',')+'m</tspan></text>';
+  });
+  if(isToday){
+    s+='<line class="nowline" data-nowline x1="'+PL+'" y1="'+PT+'" x2="'+PL+'" y2="'+(CH-PB)+'"/>'
+      +'<circle class="nowhalo" data-nowhalo cx="'+PL+'" cy="'+PT+'" r="6"/>'
+      +'<circle class="nowdot" data-nowdot cx="'+PL+'" cy="'+PT+'" r="4.5"/>';
+  }
+  s+='<g class="scrub" style="display:none">'
+    +'<line x1="0" y1="'+PT+'" x2="0" y2="'+(CH-PB)+'"/>'
+    +'<circle cx="0" cy="0" r="5"/>'
+    +'<g class="tip"><rect width="122" height="36" rx="7"/>'
+    +'<text class="t1" x="9" y="15">--</text><text class="t2" x="9" y="29">--</text></g></g>';
+  return '<svg viewBox="0 0 '+CW+' '+CH+'" role="img" aria-label="Curva de maré do dia" preserveAspectRatio="xMidYMid meet">'+s+'</svg>';
+}
+function initScrub(container,day,readoutEl){
+  var svg=container.querySelector('svg');if(!svg)return;
+  var scrub=svg.querySelector('.scrub'),ln=scrub.querySelector('line'),dot=scrub.querySelector('circle'),
+      tip=scrub.querySelector('.tip'),t1=scrub.querySelector('.t1'),t2=scrub.querySelector('.t2');
+  function defaultReadout(){
+    if(readoutEl)readoutEl.textContent='Toque/arraste sobre a curva — alturas a cada minuto do dia.';
+  }
+  function move(e){
+    var r=svg.getBoundingClientRect();if(!r.width)return;
+    var px=(e.clientX-r.left)/r.width*CW;
+    var hour=clamp((px-PL)/PW*24,0,24),t=day.start+hour,h=tideH(t);
+    var x=cx(t,day.start),y=cy(h);
+    ln.setAttribute('x1',x);ln.setAttribute('x2',x);
+    dot.setAttribute('cx',x);dot.setAttribute('cy',y);
+    var tx=clamp(x+10,PL,CW-PR-126),ty=clamp(y-46,PT,CH-PB-40);
+    tip.setAttribute('transform','translate('+tx+','+ty+')');
+    t1.textContent=fmtHourDec(hour)+' · '+fmtM(h);
+    t2.textContent=tideD(t)>0?'↑ subindo':'↓ descendo';
+    scrub.style.display='';
+    if(readoutEl)readoutEl.textContent=fmtHourDec(hour)+' — '+fmtM(h)+' · '+(tideD(t)>0?'↑ subindo':'↓ descendo');
+  }
+  svg.addEventListener('pointermove',move);
+  svg.addEventListener('pointerdown',move);
+  svg.addEventListener('pointerleave',function(){scrub.style.display='none';defaultReadout();});
+  defaultReadout();
+}
+
+/* ============================================================
+   6 · ESTADO + PREFERÊNCIAS
+   ============================================================ */
+var state={month:{y:2026,m:11},spring:false,sound:true,drawerKey:null,todayKey:'',lastTrend:null};
+try{
+  var prefs=JSON.parse(localStorage.getItem('mb_prefs')||'{}');
+  if(typeof prefs.sound==='boolean')state.sound=prefs.sound;
+  if(typeof prefs.spring==='boolean')state.spring=prefs.spring;
+  if(prefs.month&&inRange(prefs.month.y,prefs.month.m))state.month=prefs.month;
+}catch(e){}
+function savePrefs(){try{localStorage.setItem('mb_prefs',JSON.stringify({sound:state.sound,spring:state.spring,month:state.month}));}catch(e){}}
+
+/* ============================================================
+   7 · TOASTS
+   ============================================================ */
+function toast(msg,icon){
+  var box=$('toasts');
+  while(box.children.length>=3)box.removeChild(box.firstChild);
+  var el=document.createElement('div');
+  el.className='toast';el.setAttribute('role','status');
+  el.innerHTML='<span>'+(icon||'🌊')+'</span><span>'+msg+'</span>';
+  box.appendChild(el);
+  setTimeout(function(){el.classList.add('out');setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},400);},3200);
+}
+
+/* ============================================================
+   8 · RENDER — HERO / AMBIENTE / PESCA / LUA
+   ============================================================ */
+var heroNow=null,heroDay=null;
+function renderHero(){
+  var n=nowBeach(),y=n.getFullYear(),m=n.getMonth(),d=n.getDate();
+  var day=dayData(y,m,d);heroDay=day;
+  $('coefChip').innerHTML='Coef. <b>'+day.coeff+'</b> · '+(day.tag==='sizigia'?'Sizígia':day.tag==='quadratura'?'Quadratura':'Média');
+  $('coefChip').className='chip '+(day.tag==='sizigia'?'neon':day.tag==='quadratura'?'violet':'');
+  $('rangeChip').innerHTML='Amplitude <b>'+fmtM(day.range)+'</b>';
+  $('moonNowChip').innerHTML=moonSVG(day.frac,16,false)+' '+PH_NAMES[day.phIdx]+' · '+Math.round(day.illum*100)+'%';
+  $('chartWrap').innerHTML=chartSVG(day,true);
+  initScrub($('chartWrap'),day,$('chartReadout'));
+  heroNow={line:$('chartWrap').querySelector('[data-nowline]'),dot:$('chartWrap').querySelector('[data-nowdot]'),halo:$('chartWrap').querySelector('[data-nowhalo]')};
+  var chartTitle=document.querySelector('.chart-title');
+  if(chartTitle)chartTitle.innerHTML='Curva de maré · '+d+' '+MOS[m]+' <small>passe o dedo/cursor para explorar</small>';
+}
+function renderEnv(){
+  var n=nowBeach(),day=dayData(n.getFullYear(),n.getMonth(),n.getDate());
+  $('waterVal').textContent=day.water.toFixed(1).replace('.',',')+'°C';
+  $('windVal').textContent=Math.round(day.wind);
+  var degMap={NNE:22.5,NE:45,ENE:67.5,E:90};
+  $('windArrow').style.transform='rotate('+((degMap[day.dir]||45)+180+90)+'deg)';
+  $('windSub').textContent='de '+day.dir+' · rajadas '+Math.round(day.gust)+' km/h';
+  $('waveVal').textContent=day.wave.toFixed(1).replace('.',',');
+  $('waveSub').textContent='período '+Math.round(day.per)+' s · ondulação E–SE';
+  $('sunVal').textContent=fmtHourDec(day.sun.rise)+' / '+fmtHourDec(day.sun.set);
+  var lh=Math.floor(day.sun.len),lm=Math.round((day.sun.len-lh)*60);
+  $('sunSub').textContent=lh+'h'+p2(lm)+' de luz · sol a pino '+fmtHourDec(day.sun.noon);
+}
+function fishDotsHTML(score){
+  var on=Math.round(score/20),s='';
+  for(var i=0;i<5;i++)s+='<span class="'+(i<on?'on':'')+'">🐟</span>';
+  return s;
+}
+function winStr(w){return fmtHourDec(w[0])+'–'+fmtHourDec(w[1]);}
+function renderPesca(){
+  var n=nowBeach(),day=dayData(n.getFullYear(),n.getMonth(),n.getDate());
+  $('fishScoreNum').textContent=day.score;
+  $('fishRating').textContent=day.rating;
+  $('fishDayCap').textContent='atividade prevista para hoje · '+day.d+' '+MOS[day.m];
+  $('fishDots').innerHTML=fishDotsHTML(day.score);
+  var C=238.76;
+  $('fishMeterFill').style.strokeDashoffset=(C*(1-day.score/100)).toFixed(1);
+  $('majorWins').innerHTML='<b>'+winStr(day.majors[0])+'</b> • <b>'+winStr(day.majors[1])+'</b>';
+  $('minorWins').innerHTML=day.minors.map(function(w){return '<span class="chip amber">'+winStr(w)+'</span>';}).join('');
+  var tip;
+  if(day.tag==='sizigia')tip='<b>Sizígia!</b> Correntes fortes concentram alimento nos canais e na arrebentação. Combine a janela maior com a <b>enchente</b> para robalo, corvina e pescada.';
+  else if(day.tag==='quadratura')tip='<b>Quadratura:</b> maré fraca, água mais clara. Prefira os trânsitos lunares e iscas naturais em poços fundos perto das pedras.';
+  else tip='Maré de transição. As duas horas em torno de cada <b>trânsito lunar</b> concentram a atividade — chegue antes e pesque a virada da maré.';
+  $('fishTip').innerHTML='💡 '+tip;
+  var list=[],t=day.start;
+  for(var i=1;i<=14;i++){
+    var k=keyFromT(t+i*24),p=parseKey(k),dd=dayData(p.y,p.m,p.d);
+    list.push(dd);
+  }
+  list.sort(function(a,b){return b.score-a.score||a.start-b.start;});
+  $('bestDays').innerHTML=list.slice(0,5).map(function(dd){
+    return '<button class="best-day" data-date="'+dd.key+'">'
+      +'<span class="d">'+WD[dd.wd]+', '+dd.d+' '+MOS[dd.m]+'<small>'+(dd.tag==='sizigia'?'sizígia · coef. '+dd.coeff:dd.tag==='quadratura'?'quadratura · coef. '+dd.coeff:'coef. '+dd.coeff)+' · '+dd.y+'</small></span>'
+      +'<span class="bar"><i style="width:'+dd.score+'%"></i></span>'
+      +'<span class="sc">'+dd.score+'</span></button>';
+  }).join('');
+}
+function renderLua(){
+  var n=nowBeach(),day=dayData(n.getFullYear(),n.getMonth(),n.getDate());
+  $('moonBig').innerHTML=moonSVG(day.frac,168,true);
+  $('moonName').textContent=PH_NAMES[day.phIdx];
+  $('moonIllum').textContent=Math.round(day.illum*100)+'% iluminada';
+  $('moonAge').textContent='idade '+day.age.toFixed(1).replace('.',',')+' d';
+  var nowH=hoursOf(n),fracNow=moonAgeDays(nowH)/SYN;
+  var targets=[[0,'Nova'],[0.25,'Quarto crescente'],[0.5,'Cheia'],[0.75,'Quarto minguante']];
+  var evs=targets.map(function(tg){
+    var delta=((tg[0]-fracNow)%1+1)%1;if(delta<0.01)delta+=1;
+    var t=nowH+delta*SYN*24,dt=new Date(t*HOURS);
+    return {name:tg[1],frac:tg[0],t:t,label:dt.getUTCDate()+' '+MOS[dt.getUTCMonth()]+' '+dt.getUTCFullYear()};
+  }).sort(function(a,b){return a.t-b.t;});
+  $('moonEvents').innerHTML=evs.map(function(e){
+    return '<div class="moon-ev">'+moonSVG(e.frac===0?0.001:e.frac,22,false)+'<b>'+e.name+'</b><span class="dt">'+e.label+'</span></div>';
+  }).join('');
+  var wk='';
+  for(var i=0;i<7;i++){
+    var k=keyFromT(day.start+i*24),p=parseKey(k),dd=dayData(p.y,p.m,p.d);
+    wk+='<div class="mw'+(i===0?' today':'')+'">'
+      +'<span class="wd">'+(i===0?'hoje':WD[dd.wd])+'</span>'
+      +'<span class="dd">'+dd.d+'</span>'
+      +moonSVG(dd.frac,44,i===0)
+      +'<span class="nm">'+PH_SHORT[dd.phIdx]+'</span>'
+      +'<span class="il">'+Math.round(dd.illum*100)+'%</span></div>';
+  }
+  $('moonWeek').innerHTML=wk;
+}
+
+/* ============================================================
+   9 · RENDER — TÁBUA DE MARÉS
+   ============================================================ */
+function buildMonthSelect(){
+  $('monthSel').innerHTML=RANGE.map(function(r,i){
+    return '<option value="'+i+'">'+cap(MO[r.m])+' de '+r.y+'</option>';
+  }).join('');
+}
+function renderTable(){
+  var y=state.month.y,m=state.month.m,days=monthDays(y,m);
+  var idx=monthIdx(y,m);
+  $('monthTitle').textContent=cap(MO[m])+' de '+y;
+  $('monthSel').value=String(idx);
+  $('prevM').disabled=idx<=0;
+  $('nextM').disabled=idx>=RANGE.length-1;
+  $('y2026').classList.toggle('active',y===2026);
+  $('y2027').classList.toggle('active',y===2027);
+  var shown=state.spring?days.filter(function(d){return d.tag==='sizigia';}):days;
+  $('emptyMsg').hidden=shown.length>0;
+  $('rowCount').textContent=shown.length+' dias · '+days.reduce(function(a,d){return a+d.evs.length;},0)+' marés no mês';
+  var hi=null,lo=null,sp=0,best=null;
+  days.forEach(function(d){
+    d.evs.forEach(function(e){
+      if(e.type==='high'&&(!hi||e.h>hi.h))hi={h:e.h,d:d};
+      if(e.type==='low'&&(!lo||e.h<lo.h))lo={h:e.h,d:d};
+    });
+    if(d.tag==='sizigia')sp++;
+    if(!best||d.score>best.score)best=d;
+  });
+  $('stHi').textContent=hi?fmtM(hi.h):'—';
+  $('stHiD').textContent=hi?('dia '+hi.d.d+' · '+fmtT(hi.h?hi.d.evs.filter(function(e){return e.type==='high';}).sort(function(a,b){return b.h-a.h;})[0].t:0)):'—';
+  $('stLo').textContent=lo?fmtM(lo.h):'—';
+  $('stLoD').textContent=lo?('dia '+lo.d.d):'—';
+  $('stSp').textContent=sp+' dias';
+  $('stFi').textContent=best?best.score+'/100':'—';
+  $('stFiD').textContent=best?('dia '+best.d.d+' · '+best.rating):'—';
+  var html=shown.map(function(d){
+    var today=d.key===state.todayKey,we=d.wd===0||d.wd===6;
+    var evs=d.evs.map(function(e){
+      return '<span class="ev '+e.type+'">'+(e.type==='high'?'↑':'↓')+' <b>'+fmtT(e.t)+'</b> <i>'+e.h.toFixed(2).replace('.',',')+'m</i></span>';
+    }).join('');
+    var tagTxt=d.tag==='sizigia'?'Sizígia':d.tag==='quadratura'?'Quadrat.':'Média';
+    return '<div class="tr'+(today?' today':'')+(we?' weekend':'')+(d.tag==='sizigia'?' spring':'')+'" role="button" tabindex="0" data-date="'+d.key+'" aria-label="Abrir detalhes de '+d.d+' de '+MO[m]+' de '+y+'">'
+      +'<div class="c-day"><span class="n">'+p2(d.d)+'</span><span class="w">'+WD[d.wd]+'</span>'+(today?'<span class="today-badge">HOJE</span>':'')+'</div>'
+      +'<div class="c-moon">'+moonSVG(d.frac,26,false)+'<span class="il">'+Math.round(d.illum*100)+'%</span></div>'
+      +'<div class="c-evs">'+evs+'</div>'
+      +'<div class="c-range"><div class="bar"><i style="width:'+clamp(d.range/3*100,4,100).toFixed(0)+'%"></i></div>'
+      +'<div class="meta"><span>'+d.range.toFixed(2).replace('.',',')+' m</span><span>coef '+d.coeff+'</span></div>'
+      +'<span class="tag" style="'+(d.tag==='quadratura'?'color:#b9aeff':'')+'">'+tagTxt+'</span></div>'
+      +'<div class="c-fish"><span class="dots">'+fishDotsHTML(d.score)+'</span><span class="sc">'+d.score+'</span></div>'
+      +'</div>';
+  }).join('');
+  $('tableBody').innerHTML=html;
+}
+function gotoMonth(y,m,scrollToday){
+  if(!inRange(y,m))return;
+  state.month={y:y,m:m};savePrefs();renderTable();
+  if(scrollToday){
+    var row=$('tableBody').querySelector('.tr.today');
+    if(row)row.scrollIntoView({block:'center',behavior:reduced?'auto':'smooth'});
+  }
+}
+
+/* ============================================================
+   10 · DRAWER DE DIA
+   ============================================================ */
+var lastFocus=null;
+function drawerHTML(day){
+  var isToday=day.key===state.todayKey;
+  var evs=day.evs.map(function(e){
+    return '<div class="d-ev '+e.type+'"><span class="ar">'+(e.type==='high'?'↑':'↓')+'</span><b>'+fmtT(e.t)+'</b><span class="ty">'+(e.type==='high'?'Preia-mar (alta)':'Baixa-mar (seca)')+'</span><span class="ht">'+fmtM(e.h)+'</span></div>';
+  }).join('');
+  return '<div class="d-sec d-chart"><h4>Curva do dia</h4>'+chartSVG(day,isToday)+'<div class="chart-readout d-readout">—</div></div>'
+    +'<div class="d-sec"><h4>Marés</h4>'+evs+'</div>'
+    +'<div class="d-sec"><h4>🎣 Pesca · índice '+day.score+'/100 · '+day.rating+'</h4>'
+    +'<div class="d-row"><span>Maiores</span><b>'+winStr(day.majors[0])+' · '+winStr(day.majors[1])+'</b></div>'
+    +'<div class="d-row"><span>Menores</span><b>'+winStr(day.minors[0])+' · '+winStr(day.minors[1])+'</b></div></div>'
+    +'<div class="d-sec"><h4>Céu e mar</h4>'
+    +'<div class="d-row"><span>☀️ Nascer / pôr</span><b>'+fmtHourDec(day.sun.rise)+' / '+fmtHourDec(day.sun.set)+'</b></div>'
+    +'<div class="d-row"><span>🌙 Lua</span><b>'+PH_NAMES[day.phIdx]+' · '+Math.round(day.illum*100)+'%</b></div>'
+    +'<div class="d-row"><span>🌡 Água</span><b>'+day.water.toFixed(1).replace('.',',')+'°C</b></div>'
+    +'<div class="d-row"><span>💨 Vento</span><b>'+day.dir+' '+Math.round(day.wind)+' km/h (raj. '+Math.round(day.gust)+')</b></div>'
+    +'<div class="d-row"><span>🌊 Ondas</span><b>'+day.wave.toFixed(1).replace('.',',')+' m · '+Math.round(day.per)+' s</b></div></div>';
+}
+function openDrawer(key){
+  var p=parseKey(key),t=dayStart(p.y,p.m,p.d);
+  if(t<RMIN||t>=RMAX){toast('Data fora do período de previsão (dez 2026 – dez 2027).','⚠️');return;}
+  state.drawerKey=key;
+  var day=dayData(p.y,p.m,p.d);
+  $('drawerTitle').textContent=cap(WDF[day.wd])+', '+day.d+' de '+MO[day.m]+' de '+day.y;
+  $('drawerChips').innerHTML=
+    '<span class="chip '+(day.tag==='sizigia'?'neon':day.tag==='quadratura'?'violet':'')+'">Coef. '+day.coeff+' · '+(day.tag==='sizigia'?'Sizígia':day.tag==='quadratura'?'Quadratura':'Média')+'</span>'
+    +'<span class="chip">Amplitude '+fmtM(day.range)+'</span>'
+    +'<span class="chip amber">🎣 '+day.score+'/100</span>'
+    +(day.key===state.todayKey?'<span class="chip neon">HOJE</span>':'');
+  $('drawerBody').innerHTML=drawerHTML(day);
+  var dChart=$('drawerBody').querySelector('.d-chart');
+  initScrub(dChart,day,$('drawerBody').querySelector('.d-readout'));
+  $('dPrev').disabled=t<=RMIN;
+  $('dNext').disabled=t+24>=RMAX;
+  $('scrim').classList.add('open');
+  $('drawer').classList.add('open');
+  document.body.style.overflow='hidden';
+  lastFocus=document.activeElement;
+  $('drawerClose').focus();
+}
+function closeDrawer(){
+  state.drawerKey=null;
+  $('scrim').classList.remove('open');
+  $('drawer').classList.remove('open');
+  document.body.style.overflow='';
+  if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+function shiftDrawer(days){
+  if(!state.drawerKey)return;
+  var p=parseKey(state.drawerKey),t=dayStart(p.y,p.m,p.d)+days*24;
+  if(t<RMIN||t>=RMAX)return;
+  openDrawer(keyFromT(t));
+}
+function daySummary(day){
+  var L=['🌊 Marés — Praia de Búzios (Nísia Floresta/RN)',
+    '📅 '+WDF[day.wd]+', '+day.d+' de '+MO[day.m]+' de '+day.y,
+    'Coeficiente '+day.coeff+' · amplitude '+fmtM(day.range)];
+  day.evs.forEach(function(e){L.push((e.type==='high'?'↑ Preia-mar ':'↓ Baixa-mar ')+fmtT(e.t)+' — '+fmtM(e.h));});
+  L.push('🎣 Pesca '+day.score+'/100 ('day.rating===undefined?'':day.rating+')');
+  return L.join('\n');
+}
+function summaryText(day){
+  var L=['🌊 Marés — Praia de Búzios (Nísia Floresta/RN)',
+    '📅 '+WDF[day.wd]+', '+day.d+' de '+MO[day.m]+' de '+day.y,
+    'Coeficiente '+day.coeff+' · amplitude '+fmtM(day.range)];
+  day.evs.forEach(function(e){L.push((e.type==='high'?'↑ Preia-mar ':'↓ Baixa-mar ')+fmtT(e.t)+' — '+fmtM(e.h));});
+  L.push('🎣 Pesca '+day.score+'/100 ('+day.rating+') · maiores: '+winStr(day.majors[0])+' e '+winStr(day.majors[1]));
+  L.push('🌙 '+PH_NAMES[day.phIdx]+' · '+Math.round(day.illum*100)+'%');
+  L.push('☀️ Sol '+fmtHourDec(day.sun.rise)+' → '+fmtHourDec(day.sun.set));
+  L.push('Modelo harmônico local — confira a DHN para navegação.');
+  return L.join('\n');
+}
+function copyText(txt,okMsg){
+  function fallback(){
+    var ta=document.createElement('textarea');
+    ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta);
+    toast(ok?okMsg:'Não foi possível copiar neste navegador.',ok?'📋':'⚠️');
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){toast(okMsg,'📋');},fallback);
+  }else fallback();
+}
+function downloadCSV(name,rows){
+  var blob=new Blob(['\uFEFF'+rows.join('\r\n')],{type:'text/csv;charset=utf-8'});
+  var url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=name;document.body.appendChild(a);a.click();
+  document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(url);},1500);
+}
+function csvRow(d){
+  var evs=[];for(var i=0;i<4;i++){var e=d.evs[i];evs.push(e?fmtT(e.t):'');evs.push(e?e.h.toFixed(2).replace('.',','):'');}
+  return [d.key,WD[d.wd],PH_NAMES[d.phIdx],Math.round(d.illum*100),d.coeff,d.range.toFixed(2).replace('.',',')]
+    .concat(evs).concat([d.score,winStr(d.majors[0])+' / '+winStr(d.majors[1])]).join(';');
+}
+var CSV_HEAD='Data;Dia;Lua;Iluminação%;Coef;Amplitude(m);Maré1;Altura1;Maré2;Altura2;Maré3;Altura3;Maré4;Altura4;Pesca;JanelasMaiores';
+function exportMonth(){
+  var y=state.month.y,m=state.month.m,days=monthDays(y,m);
+  if(state.spring)days=days.filter(function(d){return d.tag==='sizigia';});
+  var rows=[CSV_HEAD].concat(days.map(csvRow));
+  downloadCSV('mares-buzios-'+y+'-'+p2(m+1)+'.csv',rows);
+  toast('CSV de '+cap(MO[m])+'/'+y+' baixado ('+days.length+' dias).','⬇');
+}
+function exportDay(){
+  if(!state.drawerKey)return;
+  var p=parseKey(state.drawerKey),d=dayData(p.y,p.m,p.d);
+  downloadCSV('mares-buzios-'+d.key+'.csv',[CSV_HEAD,csvRow(d)]);
+  toast('CSV de '+d.d+' '+MOS[d.m]+'/'+d.y+' baixado.','⬇');
+}
+
+/* ============================================================
+   11 · CANVAS — ondas vivas ligadas à maré real
+   ============================================================ */
+var canvas=$('waveCanvas'),ctx=canvas?canvas.getContext('2d'):null;
+var cw=0,chh=0,dpr=1,grads=[],bubbles=[],rafId=null,canvasVisible=true;
+function sizeCanvas(){
+  if(!ctx)return;
+  dpr=Math.min(window.devicePixelRatio||1,2);
+  cw=canvas.clientWidth;chh=canvas.clientHeight;
+  canvas.width=Math.max(1,Math.round(cw*dpr));
+  canvas.height=Math.max(1,Math.round(chh*dpr));
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  grads=[];
+  var cols=[['rgba(11,58,82,.85)','rgba(4,20,31,.95)'],['rgba(25,211,197,.30)','rgba(11,58,82,.55)'],['rgba(53,224,255,.16)','rgba(25,211,197,.05)']];
+  cols.forEach(function(c){
+    var g=ctx.createLinearGradient(0,0,0,chh);
+    g.addColorStop(0,c[0]);g.addColorStop(1,c[1]);grads.push(g);
+  });
+}
+function initBubbles(){
+  bubbles=[];
+  for(var i=0;i<34;i++)bubbles.push({x:Math.random(),y:Math.random(),r:1+Math.random()*2.4,v:0.0006+Math.random()*0.0012,a:0.12+Math.random()*0.3,ph:Math.random()*6.28});
+}
+function drawWaves(ts){
+  if(!ctx||!cw)return;
+  var t=ts/1000;
+  var n=nowBeach(),hNow=tideH(hoursOf(n));
+  var level=chh*(1-clamp((hNow+0.35)/3.4,0,1)*0.62);
+  ctx.clearRect(0,0,cw,chh);
+  var layers=[
+    {amp:9,k:0.012,sp:0.55,off:14,g:0,foam:null},
+    {amp:12,k:0.008,sp:-0.38,off:26,g:1,foam:'rgba(234,246,246,.35)'},
+    {amp:7,k:0.02,sp:0.9,off:40,g:2,foam:'rgba(57,255,20,.30)'}
+  ];
+  layers.forEach(function(L,li){
+    ctx.beginPath();
+    var base=level+L.off,x,y;
+    for(x=0;x<=cw;x+=7){
+      y=base+Math.sin(x*L.k+t*L.sp+li*2.1)*L_amp(L,li)+Math.sin(x*L.k*2.7+t*L.sp*1.6)*L.amp*0.35;
+      if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+    }
+    ctx.lineTo(cw,chh);ctx.lineTo(0,chh);ctx.closePath();
+    ctx.fillStyle=grads[L.g];ctx.fill();
+    if(L.foam){
+      ctx.beginPath();
+      for(x=0;x<=cw;x+=7){
+        y=base+Math.sin(x*L.k+t*L.sp+li*2.1)*L_amp(L,li)+Math.sin(x*L.k*2.7+t*L.sp*1.6)*L.amp*0.35;
+        if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+      }
+      ctx.strokeStyle=L.foam;ctx.lineWidth=1.4;ctx.stroke();
+    }
+  });
+  bubbles.forEach(function(b){
+    b.y-=b.v*(reduced?0:1);
+    if(b.y<0.05){b.y=1;b.x=Math.random();}
+    var by=chh*b.y,bx=b.x*cw+Math.sin(t*1.3+b.ph)*6;
+    if(by>level+18){
+      ctx.beginPath();ctx.arc(bx,by,b.r,0,6.283);
+      ctx.fillStyle='rgba(234,246,246,'+b.a+')';ctx.fill();
+    }
+  });
+}
+function L_amp(L,li){return L.amp*(reduced?0.6:1);}
+function waveLoop(ts){
+  rafId=null;
+  if(!canvasVisible||document.hidden)return;
+  drawWaves(ts);
+  if(!reduced)rafId=requestAnimationFrame(waveLoop);
+}
+function startWaves(){
+  if(rafId===null&&ctx){
+    if(reduced){drawWaves(performance.now());}
+    else rafId=requestAnimationFrame(waveLoop);
+  }
+}
+function stopWaves(){if(rafId!==null){cancelAnimationFrame(rafId);rafId=null;}}
+
+/* ============================================================
+   12 · ÁUDIO — ambiência do mar (WebAudio, sem arquivos)
+   ============================================================ */
+var AC=null,master=null,audioTried=false;
+function initAudio(){
+  if(AC||audioTried||!state.sound)return;
+  audioTried=true;
+  try{
+    var Ctor=window.AudioContext||window.webkitAudioContext;
+    if(!Ctor)throw new Error('no audio');
+    AC=new Ctor();
+    master=AC.createGain();master.gain.value=0;master.connect(AC.destination);
+    var len=4*AC.sampleRate,buf=AC.createBuffer(1,len,AC.sampleRate),data=buf.getChannelData(0),last=0;
+    for(var i=0;i<len;i++){var w=Math.random()*2-1;last=(last+0.02*w)/1.02;data[i]=last*3.2;}
+    var src=AC.createBufferSource();src.buffer=buf;src.loop=true;
+    var lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=340;lp.Q.value=0.6;
+    var gW=AC.createGain();gW.gain.value=0.4;
+    var lfo=AC.createOscillator();lfo.frequency.value=0.07;
+    var lfoG=AC.createGain();lfoG.gain.value=0.22;
+    lfo.connect(lfoG);lfoG.connect(gW.gain);
+    src.connect(lp);lp.connect(gW);gW.connect(master);
+    var src2=AC.createBufferSource();src2.buffer=buf;src2.loop=true;src2.playbackRate.value=1.31;
+    var bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=950;bp.Q.value=0.9;
+    var gH=AC.createGain();gH.gain.value=0.05;
+    var lfo2=AC.createOscillator();lfo2.frequency.value=0.11;
+    var lfo2G=AC.createGain();lfo2G.gain.value=0.035;
+    lfo2.connect(lfo2G);lfo2G.connect(gH.gain);
+    src2.connect(bp);bp.connect(gH);gH.connect(master);
+    src.start();src2.start();lfo.start();lfo2.start();
+    if(AC.state==='suspended')AC.resume();
+    master.gain.linearRampToValueAtTime(0.5,AC.currentTime+1.6);
+  }catch(e){
+    AC=null;
+    var b=$('soundBtn');b.disabled=true;b.title='Áudio indisponível neste navegador';b.innerHTML='🔇 <span class="hide-sm">Sem áudio</span>';
+  }
+}
+function setSound(on,announce){
+  state.sound=on;savePrefs();
+  var b=$('soundBtn');
+  b.setAttribute('aria-pressed',on?'true':'false');
+  b.innerHTML=(on?'🔊':'🔇')+' <span class="hide-sm">Som do mar</span>';
+  if(on){
+    initAudio();
+    if(AC){if(AC.state==='suspended')AC.resume();master.gain.cancelScheduledValues(AC.currentTime);master.gain.linearRampToValueAtTime(0.5,AC.currentTime+0.8);}
+  }else if(AC){
+    master.gain.cancelScheduledValues(AC.currentTime);
+    master.gain.linearRampToValueAtTime(0,AC.currentTime+0.4);
+    setTimeout(function(){if(!state.sound&&AC&&AC.state==='running')AC.suspend();},600);
+  }
+  if(announce)toast(on?'Som do mar ligado 🌊':'Som do mar desligado.',on?'🔊':'🔇');
+}
+function firstGesture(){
+  if(state.sound)initAudio();
+  document.removeEventListener('pointerdown',firstGesture);
+  document.removeEventListener('keydown',firstGesture);
+}
+document.addEventListener('pointerdown',firstGesture);
+document.addEventListener('keydown',firstGesture);
+
+/* ============================================================
+   13 · TICK — relógio, maré ao vivo, contagem regressiva
+   ============================================================ */
+var lastDayKey='';
+function tick(){
+  var n=nowBeach(),t=hoursOf(n);
+  $('clock').textContent=WD[n.getDay()]+', '+n.getDate()+' '+MOS[n.getMonth()]+' '+n.getFullYear()+' • '+p2(n.getHours())+':'+p2(n.getMinutes())+':'+p2(n.getSeconds());
+  $('updatedAtBoot');
+  var k=keyOf(n.getFullYear(),n.getMonth(),n.getDate());
+  if(k!==lastDayKey){lastDayKey=k;state.todayKey=k;refreshAll();}
+  var h=tideH(t),up=tideD(t)>0;
+  var hv=$('heightVal');
+  hv.textContent=(h>=0?'+':'−')+Math.abs(h).toFixed(2).replace('.',',');
+  var badge=$('trendBadge');
+  var trendKey=up?'up':'down';
+  if(state.lastTrend!==trendKey){
+    state.lastTrend=trendKey;
+    badge.className='trend '+trendKey;
+    badge.innerHTML='<span class="ar">'+(up?'↑':'↓')+'</span> Maré '+(up?'SUBINDO':'DESCENDO');
+    hv.classList.add('flip');setTimeout(function(){hv.classList.remove('flip');},700);
+  }
+  var evs=tideEvents(t-14,t+30);
+  var prev=null,next=null,after=null;
+  for(var i=0;i<evs.length;i++){
+    if(evs[i].t<=t)prev=evs[i];
+    else if(!next)next=evs[i];
+    else if(!after){after=evs[i];break;}
+  }
+  if(next){
+    $('countdown').textContent=fmtDur(next.t-t);
+    $('nextEventLabel').innerHTML=(next.type==='high'?'↑ <b style="color:var(--aqua)">Preia-mar</b>':'↓ <b style="color:#7fb3ff">Baixa-mar</b>')+' '+fmtT(next.t)+' · '+fmtM(next.h);
+    if(prev)$('nextEventBar').style.width=clamp((t-prev.t)/(next.t-prev.t)*100,0,100).toFixed(1)+'%';
+  }
+  if(after)$('afterEventLabel').innerHTML='Próxima maré: '+(after.type==='high'?'↑ preia-mar':'↓ baixa-mar')+' <b class="mono">'+fmtT(after.t)+'</b> · '+fmtM(after.h);
+  if(heroNow&&heroNow.line&&heroDay){
+    var x=cx(t,heroDay.start),y=cy(h);
+    heroNow.line.setAttribute('x1',x);heroNow.line.setAttribute('x2',x);
+    heroNow.dot.setAttribute('cx',x);heroNow.dot.setAttribute('cy',y);
+    heroNow.halo.setAttribute('cx',x);heroNow.halo.setAttribute('cy',y);
+  }
+}
+
+/* ============================================================
+   14 · OBSERVERS — reveals, nav ativa, parallax
+   ============================================================ */
+function initObservers(){
+  if('IntersectionObserver' in window){
+    var ro=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}});
+    },{threshold:0.12});
+    document.querySelectorAll('.reveal').forEach(function(el){ro.observe(el);});
+    var so=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          document.querySelectorAll('.nav-link').forEach(function(l){
+            l.classList.toggle('active',l.getAttribute('data-sec')===e.target.id);
+          });
+        }
+      });
+    },{rootMargin:'-40% 0px -55% 0px'});
+    ['agora','pesca','lua','tabua'].forEach(function(id){so.observe($(id));});
+    var wo=new IntersectionObserver(function(es){
+      canvasVisible=es[0].isIntersecting;
+      if(canvasVisible)startWaves();else stopWaves();
+    },{threshold:0.02});
+    wo.observe($('agora'));
+  }else{
+    document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
+  }
+  if(!reduced){
+    var ticking=false;
+    window.addEventListener('scroll',function(){
+      if(ticking)return;ticking=true;
+      requestAnimationFrame(function(){
+        var s=window.scrollY;
+        document.querySelector('.aurora.a').style.marginTop=(s*0.06)+'px';
+        document.querySelector('.aurora.b').style.marginTop=(-s*0.045)+'px';
+        ticking=false;
+      });
+    },{passive:true});
+  }
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden)stopWaves();else if(canvasVisible)startWaves();
+  });
+}
+
+/* ============================================================
+   15 · EVENTOS DE UI
+   ============================================================ */
+function wireUI(){
+  $('soundBtn').addEventListener('click',function(){setSound(!state.sound,true);});
+  $('prevM').addEventListener('click',function(){
+    var i=monthIdx(state.month.y,state.month.m);
+    if(i>0)gotoMonth(RANGE[i-1].y,RANGE[i-1].m,false);
+  });
+  $('nextM').addEventListener('click',function(){
+    var i=monthIdx(state.month.y,state.month.m);
+    if(i<RANGE.length-1)gotoMonth(RANGE[i+1].y,RANGE[i+1].m,false);
+  });
+  $('monthSel').addEventListener('change',function(){
+    var r=RANGE[+this.value];if(r)gotoMonth(r.y,r.m,false);
+  });
+  $('y2026').addEventListener('click',function(){gotoMonth(2026,11,false);});
+  $('y2027').addEventListener('click',function(){
+    gotoMonth(2027,state.month.y===2027?state.month.m:0,false);
+  });
+  $('todayBtn').addEventListener('click',function(){
+    var n=nowBeach(),y=n.getFullYear(),m=n.getMonth();
+    if(inRange(y,m)){gotoMonth(y,m,true);toast('Voltamos para hoje.','◉');}
+    else{gotoMonth(2026,11,false);toast('Hoje está fora do período (dez 2026 – dez 2027).','⚠️');}
+  });
+  $('springToggle').addEventListener('change',function(){
+    state.spring=this.checked;savePrefs();renderTable();
+    toast(this.checked?'Mostrando apenas sizígias.':'Mostrando todos os dias.','🌊');
+  });
+  $('csvBtn').addEventListener('click',exportMonth);
+  $('dateJump').addEventListener('change',function(){
+    if(!this.value)return;
+    var p=parseKey(this.value),t=dayStart(p.y,p.m,p.d);
+    if(t<RMIN||t>=RMAX){toast('Escolha uma data entre 01/12/2026 e 31/12/2027.','⚠️');this.value='';return;}
+    gotoMonth(p.y,p.m,false);
+    openDrawer(this.value);
+  });
+  $('tableBody').addEventListener('click',function(e){
+    var row=e.target.closest('.tr');if(row)openDrawer(row.getAttribute('data-date'));
+  });
+  $('tableBody').addEventListener('keydown',function(e){
+    if(e.key==='Enter'||e.key===' '){
+      var row=e.target.closest('.tr');
+      if(row){e.preventDefault();openDrawer(row.getAttribute('data-date'));}
+    }
+  });
+  $('bestDays').addEventListener('click',function(e){
+    var b=e.target.closest('.best-day');if(b)openDrawer(b.getAttribute('data-date'));
+  });
+  $('drawerClose').addEventListener('click',closeDrawer);
+  $('scrim').addEventListener('click',closeDrawer);
+  $('dPrev').addEventListener('click',function(){shiftDrawer(-1);});
+  $('dNext').addEventListener('click',function(){shiftDrawer(1);});
+  $('dCopy').addEventListener('click',function(){
+    if(!state.drawerKey)return;
+    var p=parseKey(state.drawerKey);
+    copyText(summaryText(dayData(p.y,p.m,p.d)),'Resumo do dia copiado!');
+  });
+  $('dCsv').addEventListener('click',exportDay);
+  document.addEventListener('keydown',function(e){
+    if(!state.drawerKey)return;
+    if(e.key==='Escape')closeDrawer();
+    else if(e.key==='ArrowLeft')shiftDrawer(-1);
+    else if(e.key==='ArrowRight')shiftDrawer(1);
+  });
+  $('topBtn').addEventListener('click',function(){window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});});
+  var rsz=null;
+  window.addEventListener('resize',function(){
+    clearTimeout(rsz);
+    rsz=setTimeout(function(){sizeCanvas();if(reduced)drawWaves(performance.now());},150);
+  });
+}
+
+/* ============================================================
+   16 · BOOT
+   ============================================================ */
+function refreshAll(){
+  renderHero();renderEnv();renderPesca();renderLua();renderTable();
+  if(state.drawerKey){
+    var p=parseKey(state.drawerKey);
+    openDrawer(state.drawerKey);
+  }
+}
+function boot(){
+  var n=nowBeach();
+  state.todayKey=keyOf(n.getFullYear(),n.getMonth(),n.getDate());
+  lastDayKey=state.todayKey;
+  if(!inRange(state.month.y,state.month.m)){
+    state.month=inRange(n.getFullYear(),n.getMonth())?{y:n.getFullYear(),m:n.getMonth()}:{y:2026,m:11};
+  }else if(inRange(n.getFullYear(),n.getMonth())&&!localStorage.getItem('mb_prefs')){
+    state.month={y:n.getFullYear(),m:n.getMonth()};
+  }
+  buildMonthSelect();
+  $('springToggle').checked=state.spring;
+  $('dateJump').value=state.todayKey;
+  refreshAll();
+  wireUI();
+  initObservers();
+  sizeCanvas();initBubbles();startWaves();
+  setSound(state.sound,false);
+  tick();
+  setInterval(tick,1000);
+  setTimeout(function(){
+    var b=$('bootStatus');
+    b.classList.add('ok');
+    b.innerHTML='✔ Modelo harmônico ativo · atualizado <span class="mono" id="updTime">'+p2(n.getHours())+':'+p2(n.getMinutes())+'</span>';
+  },800);
+  setInterval(function(){
+    var el=$('updTime');
+    if(el){var nn=nowBeach();el.textContent=p2(nn.getHours())+':'+p2(nn.getMinutes());}
+  },30000);
+}
+try{boot();}
+catch(err){
+  var b=$('bootStatus');
+  if(b){b.textContent='⚠️ Erro ao iniciar: '+err.message;b.style.color='#ff5470';}
+  if(window.console)console.error(err);
+}
+})();
+</script>
+</body>
+</html>
